@@ -142,6 +142,22 @@ export const VITRINES: Vitrine[] = [
     ],
     artigos: ['/guia-de-alimentos/pode-colocar-plastico-no-micro-ondas/', '/guia-de-alimentos/o-que-nao-pode-colocar-no-micro-ondas/'],
   },
+  {
+    slug: 'formas-e-panelas',
+    nome: 'Formas e panelas para micro-ondas',
+    titulo: 'Forma de pudim e panela (caçarola) para micro-ondas',
+    icone: '🍮',
+    cats: ['forma-pudim', 'cacarola'],
+    meta: 'Formas de pudim e caçarolas a vapor próprias para micro-ondas mais vendidas no Mercado Livre: pudim, macarrão, arroz e legumes sem panela no fogão.',
+    intro: 'Forma de pudim com furo central e caçarola com tampa e cesto fazem o micro-ondas render muito mais: pudim, macarrão, arroz e legumes no vapor saem sem sujar o fogão. São de plástico próprio para micro-ondas e custam pouco.',
+    dicas: [
+      'Confira no anúncio se é própria para micro-ondas e livre de BPA.',
+      'Forma de pudim com furo central cozinha por igual: o centro não fica cru.',
+      'Caçarola precisa ser funda: água de macarrão e arroz ferve e sobe.',
+      'Meça o diâmetro: precisa caber no prato girando.',
+    ],
+    artigos: ['/receitas/pudim-no-micro-ondas/', '/receitas/macarrao-no-micro-ondas/', '/acessorios/acessorios-para-micro-ondas/'],
+  },
 ];
 
 // Qual vitrine mostrar em cada categoria de artigo do guia.
@@ -149,7 +165,7 @@ export const VITRINE_POR_CATEGORIA: Record<string, string[]> = {
   comparativos: ['micro-ondas-grande', 'micro-ondas-compacto', 'micro-ondas-de-embutir'],
   'marcas-e-modelos': ['micro-ondas-grande', 'micro-ondas-compacto', 'micro-ondas-combinado'],
   'tempo-e-potencia': ['tampa-para-micro-ondas', 'potes-de-vidro', 'micro-ondas-grande'],
-  receitas: ['pipoqueira', 'omeleteira', 'tampa-para-micro-ondas'],
+  receitas: ['formas-e-panelas', 'pipoqueira', 'omeleteira', 'tampa-para-micro-ondas'],
   'guia-de-alimentos': ['potes-de-vidro', 'tampa-para-micro-ondas'],
   acessorios: ['tampa-para-micro-ondas', 'pipoqueira', 'potes-de-vidro'],
   limpeza: ['tampa-para-micro-ondas', 'micro-ondas-compacto'],

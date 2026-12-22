@@ -1,0 +1,25 @@
+/p/MLB19104025~4.9~17303~684.43~34 L~1,4 kW~Mondial~MO-02-34-E~De bancada~Não~Sim~~A~Sim~989668-MLA99464311150_112025-O.webp~Micro-ondas Mondial 1400W MO-02-34-E Espelhado
+/p/MLB6060223~4.8~2771~1599~38 L~1 kW~Brastemp~BMJ38AR~De bancada~Sim~Não~~B~Sim~819143-MLA99988931337_112025-O.webp~Micro-ondas Brastemp 38L Inox Espelhado Grill - BMJ38AR
+/p/MLB24122036~4.7~554~1668.80~30 L~900 W~Panasonic~NN-CD89 4 em 1~De bancada~Sim~Sim~31,5 cm~B~Sim~797613-MLA99993056105_112025-O.webp~Microondas Panasonic 4 Em 1 Airfryer 30l Preto - Nn-cd89nbrun
+/p/MLB6155134~4.8~128~4799~40 L~900 W~Brastemp~BMO40A~De embutir~Sim~Sim~36 cm~C~Sim~974989-MLA100008442831_122025-O.webp~Micro-ondas Brastemp 60cm com Grill 40L de Embutir em Aço Inox 220V BMO40ARBNA
+/p/MLB16591405~4.8~29544~479.56~21 L~700 W~Panasonic~NN-ST27~De bancada~Não~Sim~27 cm~A~Sim~723967-MLA100019104621_122025-O.webp~Micro-ondas De Mesa Panasonic, 21 Litros, Branco, Espelhada
+/p/MLB16280892~4.8~21352~445.15~21 L~700 W~Panasonic~NN-ST25~De bancada~Não~Não~27 cm~A~Sim~992330-MLA99479663286_112025-O.webp~Microondas Panasonic Tecnologia Antibactéria AG 21L Branco - NN-ST25LWRU
+/p/MLB22491295~4.9~11508~1128.53~34 L~900 W~Panasonic~NN-ST66~De bancada~Não~Sim~31,5 cm~A~Sim~721450-MLA99469504130_112025-O.webp~Microondas Panasonic Nn-st66nbru Black Glass 34L Dupla Refeição
+/p/MLB65808258~4.9~2712~607.05~27 L~800 W~Panasonic~NN-ST54~De bancada~Não~Não~~~~758128-MLA106775692412_022026-O.webp~Micro-ondas Panasonic Nn-st54rbru 27 Litros Preto
+/p/MLB38476758~4.8~1563~652.50~30 L~800 W~LG~MS3043BR~De bancada~Não~Não~30,5 cm~A~Sim~968640-MLA109670037440_042026-O.webp~Micro-ondas LG 30L Prata Limpa Fácil - 127V
+/p/MLB36491834~4.9~883~942.90~30 L~800 W~LG~NeoChef MS3094NR~De bancada~~Sim~~~Sim~627823-MLA99504505222_112025-O.webp~Micro-ondas NeoChef LG 30L Espelhado Limpa Fácil - 220V
+/p/MLB18908893~4.8~4639~799~35 L~1 kW~Midea~MXSA35~De bancada~Não~Não~31,5 cm~A~Sim~776582-MLA99453125622_112025-O.webp~Micro-ondas Midea 35l Branco Porta Preta Mxsa35p2
+/p/MLB53768498~4.8~1553~589~35 L~1,45 kW~Midea~MHP35 Mastercook~De bancada~Não~Não~31,5 cm~~Sim~697603-MLA99950760883_112025-O.webp~Micro-ondas 35l Branco Mastercook Midea
+/p/MLB53768760~4.9~1275~802.22~27 L~1,27 kW~Midea~MHP27S2 Mastercook~De bancada~Não~Sim~28,8 cm~~Sim~634660-MLA99870133949_112025-O.webp~Micro-ondas 27l Prata Porta Espelhada Mastercook Midea
+/p/MLB18908569~4.8~822~620~27 L~800 W~Midea~MXSA27~De bancada~Não~Não~28,8 cm~A~Sim~999357-MLU77235763566_072024-O.webp~Micro-ondas Midea MXSA27 prata 27L
+/p/MLB31043444~4.8~10598~616.55~25 L~1,1 kW~Philco~PMO28B~De bancada~Não~Não~28,5 cm~A~Sim~941067-MLA99452353582_112025-O.webp~Micro-ondas 25L Philco Limpa Fácil 1100W PMO28B
+/p/MLB44897592~4.8~7035~474.06~25 L~1,1 kW~Philco~PM27~De bancada~Não~~28,5 cm~A~~674352-MLA99476989346_112025-O.webp~Micro-ondas 25l Philco Função Tira Odor 1100w Pm27
+/p/MLB22384621~4.8~6758~817.38~42 L~1,56 kW~Philco~PMO42EB~De bancada~Não~Sim~34,5 cm~A~Sim~737418-MLA110081915322_042026-O.webp~Micro-ondas Philco 42L 1560W com Tira Odor e Menu Fit PMO42EB
+/p/MLB62627613~4.9~4389~419~20 L~1,1 kW~Philco~PMO23M~De bancada~Não~Sim~25,5 cm~A~Não~792279-MLA99822565951_112025-O.webp~Micro-ondas Philco 20L Preto Painel Mecânico PMO23M
+/p/MLB20887764~4.8~3311~699.99~28 L~1,4 kW~Philco~PMO30EP~De bancada~Não~Sim~27 cm~A~Sim~982007-MLA99515361420_112025-O.webp~Micro-ondas Philco PMO30EP preto 28L
+/p/MLB75001526~4.9~1322~610~33 L~1,4 kW~Philco~PMO39S~De bancada~Não~~~A~~821636-MLA114213411601_072026-O.webp~Micro-ondas 33L Philco Linha Branca PMO39S - 1400W - Prateado
+/p/MLB19146139~4.8~273~1190~28 L~1,4 kW~Philco~PMR28 Retrô~De bancada~Não~Não~27 cm~A~Sim~884891-MLA99904138345_112025-O.webp~Micro-ondas Philco Retro PMR28 vermelho 28L
+/p/MLB27201759~4.7~570~25.99~1,9 L~~Nitron~Forma de pudim~~~~~~~616264-MLA98625351922_112025-O.webp~Forma Redonda de Pudim para Micro-ondas, com Tampa, de Plástico Nitron
+/p/MLB30209545~4.8~161~19~1,65 L~~Nitron~Forma~~~~~~~678040-MLA96428796540_102025-O.webp~Forma De Bolo Redonda Pudim P/ Micro-ondas 1,65 L Transparente
+/p/MLB28155322~4.8~644~26.06~2,6 L~~Nitron~Caçarola com cesto~~~~~~~799945-MLA110793551255_042026-O.webp~Panela De Micro-ondas Com Cesto Para Legumes Caçarola 2,6 L Nitron
+/p/MLB20026380~4.8~353~50.25~2,6 L~~Plasútil~Caçarola a vapor~~~~~~~891922-MLA96416473634_102025-O.webp~Panela De Micro-ondas Caçarola Grande A Vapor Arroz Legumes
