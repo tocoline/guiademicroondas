@@ -28,3 +28,11 @@ Marcas: melhor-marca-de-micro-ondas, micro-ondas-panasonic-e-bom, micro-ondas-ph
 Dados: 25 produtos novos (m49–m73: Mondial, Panasonic, LG, Midea, Philco, Brastemp com grill, formas de pudim e caçarolas), vitrine formas-e-panelas, tempos novos em tempos.ts (macarrao-cru, pudim, calda-caramelo, bacon, marmita-reaquecer, marmita-descongelar).
 Links entre guias: bacon e marmita ↔ Guia de Airfryers.
 Próximos: micro-ondas LG/Midea é bom, como descongelar carne por marca, pamonha, feijão, pão de queijo, micro-ondas enferrujado, micro-ondas soltando tinta.
+
+## Lote 4 (22/12/2026)
+Problemas: micro-ondas-enferrujado, micro-ondas-com-cheiro-de-queimado. Receitas: pao-de-queijo-no-micro-ondas, frango-no-micro-ondas, abobora-no-micro-ondas.
+Pode ou não pode: pode-colocar-porcelana-no-micro-ondas, pode-colocar-papel-no-micro-ondas. Comparativos: micro-ondas-barato-e-bom.
+Marcas: micro-ondas-lg-e-bom, micro-ondas-midea-e-bom (melhor-marca atualizado com Midea, Consul e Britânia).
+Dados: 5 produtos novos (m74–m78: Consul CMS23A, Britânia BMO23, Midea MHP20B1, MHP27B1, MGB35M1); tempos novos (pao-de-queijo-reaquecer, pao-de-queijo-caneca, abobora-cubos, abobora-casca, frango-cozinhar, grupo Carnes).
+Links entre guias: pão de queijo e frango ↔ Guia de Airfryers.
+Próximos: micro-ondas Consul é bom, beterraba/brócolis/milho no micro-ondas, porcelana x melamina, micro-ondas pequeno medidas, vida útil do micro-ondas.

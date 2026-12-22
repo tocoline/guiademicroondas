@@ -25,8 +25,8 @@ Use `status: rascunho` para não publicar ainda. A pauta está em `docs/pauta-ed
 - `src/pages/llms.txt.ts`, `llms-full.txt.ts` e `micro-ondas.json.ts`: conteúdo e dados abertos para IAs
 
 ## Atualizar produtos e preços
-1. No Chrome logado no Mercado Livre, colete nota, avaliações e preço de cada produto (`scripts/raw-ml-AAAA-MM-DD.txt` e `scripts/raw-ml-lote3.txt`, lidos nessa ordem).
-2. Gere os links no Gerador de links da Central de Afiliados (etiqueta **duckcwb**) e salve em `scripts/links1.txt`, `links2.txt` e `links3.txt` na mesma ordem (no máximo 24 URLs por vez no gerador).
+1. No Chrome logado no Mercado Livre, colete nota, avaliações e preço de cada produto (`scripts/raw-ml-AAAA-MM-DD.txt`, depois `raw-ml-lote3.txt` e `raw-ml-lote4.txt`, lidos nessa ordem).
+2. Gere os links no Gerador de links da Central de Afiliados (etiqueta **duckcwb**) e salve em `scripts/links1.txt` a `links4.txt` na mesma ordem (no máximo 24 URLs por vez no gerador).
 3. Rode `python3 scripts/montar-produtos.py` (dentro de `scripts/`) e atualize `levantamento` em `src/site.ts`.
 4. Nos artigos, os produtos são referenciados pelo `id` (`m0`, `m1`…): confira se os ids continuam apontando para o mesmo produto.
 
