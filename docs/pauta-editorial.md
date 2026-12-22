@@ -17,3 +17,6 @@ Dicas: micro-ondas-faz-mal-a-saude, quanto-gasta-um-micro-ondas, tamanho-ideal-d
 - potência do micro-ondas por marca; qual potência para derreter chocolate
 - bolo de caneca, pamonha, feijão, pão no micro-ondas
 - melhor micro-ondas Electrolux, Panasonic, LG, Philco; micro-ondas espelhado vale a pena
+
+## Lote 2 (22/12/2026)
+pode-colocar-vidro-no-micro-ondas, bolo-de-caneca-no-micro-ondas, batata-no-micro-ondas, legumes-no-micro-ondas, como-esquentar-comida-no-micro-ondas, micro-ondas-fazendo-barulho, micro-ondas-desarmando-disjuntor, micro-ondas-espelhado-vale-a-pena, melhor-micro-ondas-electrolux, micro-ondas-127-ou-220.

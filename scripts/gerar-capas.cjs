@@ -61,6 +61,12 @@ function arte(slug, cat) {
   if (s.includes('ou-air-fryer') || s.includes('com-air-fryer')) return mo(760, 420, 0.75, 'AIR') + `<g transform="translate(1290 470) scale(.6)"><path d="M10 90 Q10 20 90 15 L350 15 Q430 20 430 90 L440 520 Q440 548 410 548 L30 548 Q0 548 0 520 Z" fill="#2B3440"/><rect x="85" y="45" width="270" height="105" rx="26" fill="#0E1620"/><text x="220" y="115" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="46" font-weight="700" fill="#FF8A3D">200°</text></g>`;
   if (s.includes('embutir')) return mo(840, 360, 0.85, '1:30', T, true) + trofeu(1440, 230);
   if (cat === 'comparativos' || cat === 'marcas-e-modelos') return M() + trofeu(1450, 250);
+  if (s.includes('vidro')) return P() + pote(1420, 720, 0.9) + placa(1460, 260, true);
+  if (s.includes('bolo')) return M('2:00', `<rect x="200" y="230" width="100" height="110" rx="12" fill="#F8FAFC"/><path d="M300 260 q40 0 40 30 t-40 30" fill="none" stroke="#F8FAFC" stroke-width="12"/><ellipse cx="250" cy="228" rx="52" ry="18" fill="#5B3A29"/>`);
+  if (s.includes('batata') || s.includes('legumes')) return M('5:00', tigela(250, 320, s.includes('legumes') ? '#4ADE80' : '#F2B33D')) + vapor(990, 560);
+  if (s.includes('esquentar')) return M('2:00') + relogio(1460, 250);
+  if (s.includes('barulho')) return M('Err') + `<g transform="translate(1460 260)" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round"><path d="M-40 -50 q30 50 0 100"/><path d="M0 -80 q50 80 0 160"/><path d="M40 -110 q70 110 0 220"/></g>`;
+  if (s.includes('disjuntor') || s.includes('127-ou-220')) return M('Err', '') + raio(1460, 260);
   if (s.includes('pipoca')) return M('POP', pipocas(150, 320));
   if (s.includes('cuscuz') || s.includes('arroz')) return M('3:00', tigela(250, 320, s.includes('cuscuz') ? '#FCD34D' : '#F8FAFC')) + vapor(990, 560);
   if (s.includes('ovo')) return P('1:00') + ovo(1420, 700);

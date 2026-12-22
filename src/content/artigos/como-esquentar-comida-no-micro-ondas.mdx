@@ -1,0 +1,118 @@
+---
+title: "Como esquentar comida no micro-ondas por igual: prato, pizza, lasanha, pão e leite"
+seoTitle: "Como esquentar comida no micro-ondas por igual (sem ressecar)"
+description: "Como esquentar comida no micro-ondas sem ficar fria no meio nem ressecar: prato feito, arroz, pizza, lasanha, pão, leite e água, com tempos e potência certos."
+categoria: tempo-e-potencia
+subcategoria: "Reaquecer"
+palavraChave: "como esquentar comida no micro-ondas"
+palavrasSecundarias: ["como esquentar pizza no micro-ondas", "como esquentar lasanha no micro-ondas", "como esquentar pão no micro-ondas", "como esquentar leite no micro-ondas", "como esquentar água no micro-ondas"]
+tags: ["reaquecer", "tempo", "pizza", "lasanha", "pão"]
+imagem: "/img/capas/como-esquentar-comida-no-micro-ondas.webp"
+imagemAlt: "Ilustração de um micro-ondas com um prato de comida e relógio"
+tipo: tutorial
+popular: 95
+destaque: true
+respostaCurta: "Espalhe a comida pelas bordas do prato deixando o centro mais vazio, cubra com tampa própria e aqueça na potência alta: um prato de comida leva de 1 min 30 s a 3 min, mexendo na metade. Pratos densos como lasanha ficam melhores na potência média-alta (70%) por 3 a 5 min. Deixe descansar 1 minuto e confira se está bem quente no centro."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Prato de comida:</strong> 1 min 30 s a 3 min, alta, mexendo na metade."
+  - "<strong>Lasanha:</strong> 3 a 5 min a 70%, coberta."
+  - "<strong>Pizza:</strong> 30 s a 1 min, com um copo de água ao lado."
+  - "<strong>Segredo:</strong> bordas cheias, centro vazio, tampa e descanso."
+faq:
+  - q: "Por que a comida fica fria no meio no micro-ondas?"
+    a: "As micro-ondas penetram só alguns centímetros. O centro de um prato cheio esquenta por condução, mais devagar. Espalhe a comida em camada fina pelas bordas, mexa na metade e deixe descansar 1 minuto."
+  - q: "Como esquentar pizza no micro-ondas sem ficar mole?"
+    a: "Coloque um copo com um pouco de água ao lado da fatia e aqueça de 30 segundos a 1 minuto. A água absorve parte da energia e a massa amolece menos. Para crocância de verdade, finalize na frigideira, no forno ou na air fryer."
+  - q: "Como esquentar pão no micro-ondas sem endurecer?"
+    a: "Envolva em papel-toalha levemente úmido e aqueça por 15 a 30 segundos. Coma logo: pão aquecido no micro-ondas endurece rápido quando esfria."
+  - q: "Quanto tempo para esquentar água no micro-ondas?"
+    a: "Uma xícara (200 ml) leva de 1 min 30 s a 2 min na potência alta. Não passe do tempo e coloque uma colher de pau ou palito dentro para evitar fervura repentina."
+  - q: "Pode reaquecer comida mais de uma vez?"
+    a: "O ideal é reaquecer só a porção que vai comer. Cada ciclo de esfriar e reaquecer aumenta o tempo em temperaturas favoráveis a bactérias e piora a textura."
+relacionados:
+  - tabela-de-tempo-no-micro-ondas
+  - arroz-no-micro-ondas
+  - pode-colocar-isopor-no-micro-ondas
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { TEMPOS, fmtPot, fmtFaixaMin } from '../../data/tempos';
+
+Reaquecer comida é o que mais se faz no micro-ondas, e também o que mais dá errado: bordas fervendo, centro gelado, pizza borrachuda, pão duro. Com quatro hábitos simples, a comida esquenta por igual e mantém a textura.
+
+## Tempos para reaquecer
+
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Alimento</th><th>Potência</th><th>Tempo</th><th>Durante</th></tr></thead>
+    <tbody>{TEMPOS.filter((t) => t.grupo === 'Reaquecer' || ['leite', 'agua'].includes(t.slug)).map((t) => <tr><td>{t.nome}</td><td>{fmtPot(t.potencia)}</td><td>{fmtFaixaMin(t.min)}</td><td>{t.mexer}</td></tr>)}</tbody>
+  </table>
+</div>
+
+Valores para micro-ondas de 800 a 1.000 W de saída e comida saída da geladeira. Para outro aparelho ou quantidade, use a [calculadora de tempo](/calculadoras/tempo-no-micro-ondas/).
+
+## Os 4 hábitos que fazem a diferença
+
+### 1. Bordas cheias, centro vazio
+
+As micro-ondas chegam com mais força nas bordas do prato. Espalhe a comida em **anel**, deixando o meio mais vazio ou com o alimento mais fino. Pedaços grandes e densos (carne, batata) vão para a borda.
+
+### 2. Cubra
+
+Uma **tampa própria para micro-ondas** segura o vapor, que ajuda a aquecer e evita que a comida resseque. Também evita respingos nas paredes.
+
+<Produto id="m39" descricao="Tampa protetora alta: segura o vapor, evita sujeira e substitui o filme plástico." />
+
+### 3. Mexa ou vire na metade
+
+Pare na metade do tempo, mexa (ou vire pedaços maiores) e continue. Isso distribui o calor muito melhor do que um tempo único longo.
+
+### 4. Descanse 1 minuto
+
+O calor continua se espalhando depois que o aparelho desliga. Um minuto de descanso iguala as temperaturas. Depois confira o centro: sobras devem ficar **bem quentes por igual** (cerca de 74 °C).
+
+## Dicas por alimento
+
+### Arroz e feijão
+
+Borrife 1 colher de água no arroz e cubra. Feijão espirra: use tampa e mexa na metade. Veja [arroz no micro-ondas](/receitas/arroz-no-micro-ondas/).
+
+### Pizza
+
+Coloque um copo com um pouco de água ao lado da fatia. A massa amolece menos. Para crocância, finalize na frigideira ou na air fryer.
+
+### Lasanha, escondidinho e pratos densos
+
+Use **70% (média-alta)** por mais tempo: o centro esquenta sem que as bordas sequem ou queimem. Cubra e deixe descansar.
+
+### Pão
+
+Papel-toalha levemente úmido e poucos segundos. Coma logo: pão aquecido no micro-ondas endurece ao esfriar.
+
+### Leite e café
+
+Pare antes de ferver e mexa antes de beber. Use caneca de louça sem detalhes metálicos.
+
+### Água
+
+<Callout tipo="perigo" titulo="Fervura repentina">
+  <p>Água aquecida demais em recipiente liso pode ferver de uma vez quando você mexe, coloca café ou açúcar, espirrando e queimando. Não passe do tempo, deixe descansar alguns segundos e use uma colher de pau ou palito dentro do copo.</p>
+</Callout>
+
+## Erros que pioram o resultado
+
+| Erro | Resultado | Correção |
+|---|---|---|
+| Comida empilhada no centro | Frio no meio | Espalhe em anel |
+| Sem tampa | Ressecado e respingos | Tampa própria |
+| Tempo longo direto | Bordas fervendo | Pare e mexa na metade |
+| Marmita de alumínio ou isopor | Faísca ou embalagem deformada | Passe para prato de vidro ou louça |
+| Reaquecer várias vezes | Textura ruim e risco maior | Reaqueça só a porção |
+
+Marmita de delivery? Veja por que passar para um prato em [pode colocar isopor no micro-ondas?](/guia-de-alimentos/pode-colocar-isopor-no-micro-ondas/) e [pode colocar alumínio no micro-ondas?](/guia-de-alimentos/pode-colocar-aluminio-no-micro-ondas/).
+
+## Usando as teclas automáticas
+
+Muitos micro-ondas têm tecla "reaquecer" ou "prato feito". Elas são calibradas para uma quantidade descrita no manual. Se o seu prato é maior ou menor, o resultado varia. Use como ponto de partida e confira antes de servir.
