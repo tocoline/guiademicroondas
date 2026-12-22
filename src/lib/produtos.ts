@@ -86,7 +86,8 @@ export function nomeCurto(p: ProdutoML): string {
 
 // Escolhe a vitrine mais relacionada a um texto (nome de produto, palavra-chave ou tags do artigo).
 const REGRAS: [RegExp, string][] = [
-  [/pudim|forma de bolo|ca[çc]arola|macarr[aã]o|panela/i, 'formas-e-panelas'],
+  [/mamadeira|esteriliz/i, 'esterilizador-de-mamadeira'],
+  [/pudim|forma de bolo|silicone|bolo na forma|ca[çc]arola|macarr[aã]o|panela/i, 'formas-e-panelas'],
   [/pipoca|pipoqueira|milho/i, 'pipoqueira'],
   [/tampa|respingo|sujeira|limpar|limpeza|cheiro/i, 'tampa-para-micro-ondas'],
   [/ovo|omelete/i, 'omeleteira'],

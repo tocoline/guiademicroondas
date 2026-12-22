@@ -1,7 +1,7 @@
 """Monta src/data/produtos.json a partir do levantamento bruto do Mercado Livre e dos links de afiliado (mesma ordem)."""
 import json, re
-raw=[l.rstrip('\n').split('~') for f in ('raw-ml-2026-12-22.txt','raw-ml-lote3.txt','raw-ml-lote4.txt') for l in open(f,encoding='utf8') if l.strip()]
-links=[l.strip() for f in ('links1.txt','links2.txt','links3.txt','links4.txt') for l in open(f) if l.strip()]
+raw=[l.rstrip('\n').split('~') for f in ('raw-ml-2026-12-22.txt','raw-ml-lote3.txt','raw-ml-lote4.txt','raw-ml-lote5.txt') for l in open(f,encoding='utf8') if l.strip()]
+links=[l.strip() for f in ('links1.txt','links2.txt','links3.txt','links4.txt','links5.txt') for l in open(f) if l.strip()]
 assert len(raw)==len(links),(len(raw),len(links))
 def num(s):
     m=re.search(r'[\d,\.]+',s or ''); return float(m.group().replace(',','.')) if m else None
@@ -13,6 +13,8 @@ for i,(r,link) in enumerate(zip(raw,links)):
     path,nota,aval,preco,cap,pot,marca,modelo,montagem,grill,espelhada,prato,efic,digital,img,tit=r
     t=tit.lower()
     if 'pipoqueira' in t: cat='pipoqueira'
+    elif 'esteriliz' in t: cat='esterilizador'
+    elif 'silicone' in t: cat='forma-silicone'
     elif 'pudim' in t: cat='forma-pudim'
     elif 'caçarola' in t: cat='cacarola'
     elif 'tampa' in t: cat='tampa'

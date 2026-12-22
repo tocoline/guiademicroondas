@@ -36,3 +36,12 @@ Marcas: micro-ondas-lg-e-bom, micro-ondas-midea-e-bom (melhor-marca atualizado c
 Dados: 5 produtos novos (m74–m78: Consul CMS23A, Britânia BMO23, Midea MHP20B1, MHP27B1, MGB35M1); tempos novos (pao-de-queijo-reaquecer, pao-de-queijo-caneca, abobora-cubos, abobora-casca, frango-cozinhar, grupo Carnes).
 Links entre guias: pão de queijo e frango ↔ Guia de Airfryers.
 Próximos: micro-ondas Consul é bom, beterraba/brócolis/milho no micro-ondas, porcelana x melamina, micro-ondas pequeno medidas, vida útil do micro-ondas.
+
+## Lote 5 (22/12/2026)
+Comparativos: micro-ondas-inverter-vale-a-pena. Dicas: micro-ondas-medidas (medidas dos anúncios por tamanho). Problemas: micro-ondas-desligando-sozinho.
+Receitas: beterraba-no-micro-ondas, milho-no-micro-ondas, feijao-no-micro-ondas, bolo-no-micro-ondas. Pode ou não pode: mamadeira-no-micro-ondas (fontes CDC/FDA), pode-colocar-silicone-no-micro-ondas.
+Marcas: micro-ondas-consul-e-bom.
+Dados: 6 produtos novos (m79–m84: esterilizadores Neopan, Buba, Philips Avent; formas de silicone Clink, Boa Dica, Homeroarte), vitrine esterilizador-de-mamadeira, formas-e-panelas inclui silicone; tempos novos (beterraba, feijao-descongelar, bolo-forma).
+SEO: legumes-no-micro-ondas deixou de mirar "milho no micro-ondas" (agora tem artigo próprio) e linka milho/beterraba.
+Indexação manual pendente (Search Console, ~10/dia): abóbora, papel, LG, bacon, macarrão, grill, armário, Philco, Panasonic + lote 5.
+Próximos: pode colocar inox/panela, ovo cozido no micro-ondas (segurança), micro-ondas portátil, vida útil do micro-ondas, micro-ondas Brastemp é bom.

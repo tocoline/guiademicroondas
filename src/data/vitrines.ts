@@ -147,7 +147,7 @@ export const VITRINES: Vitrine[] = [
     nome: 'Formas e panelas para micro-ondas',
     titulo: 'Forma de pudim e panela (caçarola) para micro-ondas',
     icone: '🍮',
-    cats: ['forma-pudim', 'cacarola'],
+    cats: ['forma-pudim', 'cacarola', 'forma-silicone'],
     meta: 'Formas de pudim e caçarolas a vapor próprias para micro-ondas mais vendidas no Mercado Livre: pudim, macarrão, arroz e legumes sem panela no fogão.',
     intro: 'Forma de pudim com furo central e caçarola com tampa e cesto fazem o micro-ondas render muito mais: pudim, macarrão, arroz e legumes no vapor saem sem sujar o fogão. São de plástico próprio para micro-ondas e custam pouco.',
     dicas: [
@@ -157,6 +157,22 @@ export const VITRINES: Vitrine[] = [
       'Meça o diâmetro: precisa caber no prato girando.',
     ],
     artigos: ['/receitas/pudim-no-micro-ondas/', '/receitas/macarrao-no-micro-ondas/', '/acessorios/acessorios-para-micro-ondas/'],
+  },
+  {
+    slug: 'esterilizador-de-mamadeira',
+    nome: 'Esterilizador de mamadeira para micro-ondas',
+    titulo: 'Esterilizador de mamadeira a vapor para micro-ondas',
+    icone: '🍼',
+    cats: ['esterilizador'],
+    meta: 'Esterilizadores de mamadeira a vapor para micro-ondas mais vendidos no Mercado Livre: Neopan, Buba e Philips Avent, com preço, nota e avaliações.',
+    intro: 'O esterilizador a vapor para micro-ondas higieniza mamadeiras, bicos e chupetas em poucos minutos usando só água. É diferente de esquentar o leite: o leite da mamadeira não deve ser aquecido no micro-ondas.',
+    dicas: [
+      'Siga a quantidade de água e o tempo do manual do esterilizador, conforme a potência do seu micro-ondas.',
+      'Confira se as mamadeiras e bicos aguentam esterilização a vapor.',
+      'Retire com cuidado: o vapor e a água saem muito quentes.',
+      'Esterilizar não substitui lavar: lave as peças antes.',
+    ],
+    artigos: ['/guia-de-alimentos/mamadeira-no-micro-ondas/'],
   },
 ];
 

@@ -1583,5 +1583,83 @@
   "espelhado": false,
   "prato": 31.5,
   "eficiencia": null
+ },
+ {
+  "id": "m79",
+  "cat": "esterilizador",
+  "titulo": "Esterilizador De Mamadeira Micro-ondas A Vapor Bebê Neopan",
+  "marca": "Neopan",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_719061-MLA100079956995_122025-O.webp",
+  "link": "https://meli.la/1ivyZuQ",
+  "url": "https://www.mercadolivre.com.br/p/MLB32394067",
+  "nota": 4.9,
+  "avaliacoes": 2274,
+  "preco": 63.4,
+  "conferido": "2026-12-22"
+ },
+ {
+  "id": "m80",
+  "cat": "esterilizador",
+  "titulo": "Esterilizador de Mamadeiras para Micro-ondas Buba",
+  "marca": "Buba",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_938593-MLA124382584445_122026-O.webp",
+  "link": "https://meli.la/2spDTAQ",
+  "url": "https://www.mercadolivre.com.br/p/MLB28067859",
+  "nota": 4.9,
+  "avaliacoes": 1402,
+  "preco": 62.89,
+  "conferido": "2026-12-22"
+ },
+ {
+  "id": "m81",
+  "cat": "esterilizador",
+  "titulo": "Esterilizador de Mamadeiras a Vapor para Microondas Philips SCF281/02 Avent",
+  "marca": "Philips Avent",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_880330-MLA99887982629_112025-O.webp",
+  "link": "https://meli.la/11F5ncA",
+  "url": "https://www.mercadolivre.com.br/p/MLB32867955",
+  "nota": 4.9,
+  "avaliacoes": 1932,
+  "preco": 175.0,
+  "conferido": "2026-12-22"
+ },
+ {
+  "id": "m82",
+  "cat": "forma-silicone",
+  "titulo": "Kit 3 Formas De Silicone Pão Pudim E Bolo Cor Vermelho Clink",
+  "marca": "Clink",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_623331-MLA100094828643_122025-O.webp",
+  "link": "https://meli.la/1NeLchn",
+  "url": "https://www.mercadolivre.com.br/p/MLB36186720",
+  "nota": 4.8,
+  "avaliacoes": 741,
+  "preco": 55.9,
+  "conferido": "2026-12-22"
+ },
+ {
+  "id": "m83",
+  "cat": "forma-silicone",
+  "titulo": "Kit 3 Forma De Silicone Air Fryer Antiaderente Microondas Boa Dica",
+  "marca": "Boa Dica",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_718500-MLA100113170363_122025-O.webp",
+  "link": "https://meli.la/2cZcWuq",
+  "url": "https://www.mercadolivre.com.br/p/MLB59321432",
+  "nota": 4.7,
+  "avaliacoes": 9331,
+  "preco": 37.9,
+  "conferido": "2026-12-22"
+ },
+ {
+  "id": "m84",
+  "cat": "forma-silicone",
+  "titulo": "Kit 12 Formas de Silicone para Cupcake Empada e Bolo Antiaderente Homeroarte",
+  "marca": "Homeroarte",
+  "img": "https://http2.mlstatic.com/D_NQ_NP_729699-MLA122487325470_122026-O.webp",
+  "link": "https://meli.la/1oZ3HMh",
+  "url": "https://www.mercadolivre.com.br/p/MLB89849897",
+  "nota": 4.9,
+  "avaliacoes": 10473,
+  "preco": 19.0,
+  "conferido": "2026-12-22"
  }
 ]
