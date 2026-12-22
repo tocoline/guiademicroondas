@@ -1,0 +1,23 @@
+---
+import BlocoAfiliados from '../../components/BlocoAfiliados.astro';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Card from '../../components/Card.astro';
+import { SITE, CALCULADORAS, FERRAMENTAS_EXTRAS, TODAS_FERRAMENTAS, urlFerramenta } from '../../site';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url + '/' }, { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: `${SITE.url}/calculadoras/` } ] }, {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Calculadoras de micro-ondas', url: `${SITE.url}/calculadoras/`,
+  mainEntity: { '@type': 'ItemList', itemListElement: TODAS_FERRAMENTAS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${urlFerramenta(c.slug)}`, name: c.nome })) },
+}];
+---
+<Base title="Calculadoras de micro-ondas grátis: tempo, potência, tamanho e energia" description="Calculadoras grátis de micro-ondas: tempo por alimento, conversão de potência de receitas, tamanho ideal em litros e consumo de energia por mês." jsonld={jsonld}>
+  <div class="container">
+    <Breadcrumb items={[{ name: 'Ferramentas' }]} />
+    <h1>Calculadoras de micro-ondas</h1>
+    <p class="lead" style="max-width:760px">Ferramentas gratuitas que funcionam direto no navegador, para acertar o tempo, adaptar receitas à potência do seu aparelho, escolher o tamanho certo e saber quanto o micro-ondas pesa na conta de luz.</p>
+    <h2>Calculadoras</h2>
+    <div class="grid">{CALCULADORAS.map((c) => <Card href={urlFerramenta(c.slug)} icon={c.icone} kicker={c.curto} title={c.nome} text={c.descricao} />)}</div>
+    <h2>Comparar modelos</h2>
+    <div class="grid">{FERRAMENTAS_EXTRAS.map((c) => <Card href={urlFerramenta(c.slug)} icon={c.icone} kicker={c.curto} title={c.nome} text={c.descricao} />)}</div>
+  </div>
+  <div class="container"><div class="prose"><BlocoAfiliados /></div></div>
+</Base>

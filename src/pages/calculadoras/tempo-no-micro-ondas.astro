@@ -1,0 +1,73 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+import { TEMPOS, GRUPOS, fmtFaixaMin, fmtPot } from '../../data/tempos';
+const faq = [
+  { q: 'Por que o tempo do meu micro-ondas é diferente da receita?', a: 'A potência de saída muda muito entre aparelhos (de 600 a mais de 1.000 W). A quantidade, a temperatura inicial do alimento e o recipiente também influenciam. Use a tabela como ponto de partida e confira antes do fim.' },
+  { q: 'Como saber a potência do meu micro-ondas?', a: 'Procure "potência de saída" (ou "output") no manual ou na etiqueta. A potência de consumo, que costuma aparecer em destaque, é maior que a que chega à comida.' },
+  { q: 'Por que a comida fica fria no meio?', a: 'As micro-ondas penetram poucos centímetros e o resto aquece por condução. Espalhe a comida pelas bordas, deixe o centro mais vazio, mexa na metade e deixe descansar 1 minuto antes de comer.' },
+  { q: 'Qual a temperatura segura para reaquecer comida?', a: 'Sobras devem ser reaquecidas até ficarem bem quentes por igual, com cerca de 74 °C no centro. Mexer e descansar ajuda a distribuir o calor.' },
+];
+const dados = TEMPOS.map(({ slug, nome, potencia, min, mexer, dica, recipiente, interna }) => ({ slug, nome, potencia, min, mexer, dica, recipiente: recipiente ?? '', interna: interna ?? null }));
+---
+<Calc slug="tempo-no-micro-ondas"
+  title="Calculadora de tempo no micro-ondas (por alimento e potência)"
+  h1="Calculadora de tempo no micro-ondas"
+  description="Escolha o alimento, a quantidade e a potência do seu micro-ondas e veja o tempo, a potência e quando mexer, com dicas para aquecer por igual."
+  resumo={[
+    'Tabela de referência para micro-ondas de <strong>800 a 1.000 W</strong> de saída.',
+    'Aparelho mais fraco: <strong>mais tempo</strong>; mais forte: <strong>menos</strong>.',
+    'Porção em dobro: <strong>cerca de 60% a 80% a mais</strong> de tempo.',
+    '<strong>Mexa na metade</strong> e deixe descansar 1 minuto.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-tm">
+    <div class="row">
+      <div style="flex:2"><label for="tm-a">Alimento</label>
+        <select id="tm-a">{GRUPOS.map((g) => <optgroup label={g}>{TEMPOS.filter((t) => t.grupo === g).map((t) => <option value={t.slug}>{t.nome}</option>)}</optgroup>)}</select></div>
+    </div>
+    <div class="row">
+      <div><label for="tm-q">Quantidade</label>
+        <select id="tm-q"><option value="0.6">Metade</option><option value="1" selected>Como na tabela</option><option value="1.7">Dobro</option></select></div>
+      <div><label for="tm-p">Potência de saída do seu micro-ondas</label>
+        <select id="tm-p"><option value="700">Até 700 W</option><option value="800">800 W</option><option value="900" selected>900 W</option><option value="1000">1.000 W</option><option value="1100">1.100 W ou mais</option></select></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Potência e tempo estimados:</p>
+      <p class="big" id="tm-res">—</p>
+      <p id="tm-mexer"></p>
+      <p id="tm-dica"></p>
+      <p id="tm-rec"></p>
+      <p id="tm-int" class="tt-carne"></p>
+    </div>
+  </div>
+  <script is:inline define:vars={{ dados }}>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function fm(x) { var t = Math.round(x * 60 / 5) * 5, m = Math.floor(t / 60), s = t % 60; return m ? (s ? m + ' min ' + s + ' s' : m + ' min') : s + ' s'; }
+      function pot(p) { return (p >= 90 ? 'Alta' : p >= 60 ? 'Média-alta' : p >= 40 ? 'Média' : 'Baixa / descongelar') + ' (' + p + '%)'; }
+      function calc() {
+        var t = dados.find(function (x) { return x.slug === $('tm-a').value; });
+        var q = parseFloat($('tm-q').value), w = parseFloat($('tm-p').value), f = q * 900 / w;
+        $('tm-res').textContent = pot(t.potencia[0]) + ' · ' + fm(t.min[0] * f) + ' a ' + fm(t.min[1] * f);
+        $('tm-mexer').textContent = '↻ ' + t.mexer;
+        $('tm-dica').textContent = '💡 ' + t.dica;
+        $('tm-rec').textContent = t.recipiente ? '🍽️ Recipiente: ' + t.recipiente : '';
+        $('tm-int').textContent = t.interna ? '🌡️ Reaqueça até ficar bem quente por igual (cerca de ' + t.interna + ' °C no centro).' : '';
+        try { localStorage.setItem('gm-tm', $('tm-a').value); } catch (e) {}
+      }
+      try { var s = localStorage.getItem('gm-tm'); if (s) $('tm-a').value = s; } catch (e) {}
+      document.querySelectorAll('#calc-tm select').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="tabela">Tabela completa de referência</h2>
+  <p>Valores para micro-ondas de 800 a 1.000 W de potência de saída. Veja o guia completo em <a href="/tempo-e-potencia/tabela-de-tempo-no-micro-ondas/">tabela de tempo no micro-ondas</a>.</p>
+  <div class="tc-scroll">
+    <table>
+      <thead><tr><th>Alimento</th><th>Potência</th><th>Tempo</th><th>Mexer</th></tr></thead>
+      <tbody>{TEMPOS.map((t) => <tr><td>{t.nome}</td><td>{fmtPot(t.potencia)}</td><td>{fmtFaixaMin(t.min)}</td><td>{t.mexer}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <Callout tipo="perigo"><p>Nunca aqueça ovo com casca, recipiente fechado ou metal. Líquidos podem superaquecer e ferver de repente ao serem mexidos: não passe do tempo e espere alguns segundos antes de tirar.</p></Callout>
+</Calc>

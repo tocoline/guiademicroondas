@@ -1,0 +1,60 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+const faq = [
+  { q: 'Como converter o tempo de uma receita para o meu micro-ondas?', a: 'Multiplique o tempo da receita pela potência para a qual ela foi escrita e divida pela potência do seu micro-ondas. Exemplo: 4 minutos numa receita para 1.000 W viram cerca de 5 minutos num aparelho de 800 W (4 × 1.000 ÷ 800).' },
+  { q: 'Qual potência usar: a de consumo ou a de saída?', a: 'Para converter receitas, use a potência de saída (a que vai para a comida), que aparece no manual ou na etiqueta como "saída" ou "output". Se você só tiver a de consumo, a de saída costuma ser 60% a 75% dela.' },
+  { q: 'A conta vale para qualquer alimento?', a: 'É uma aproximação. Alimentos densos e porções grandes não seguem a proporção exata. Comece pelo tempo convertido, confira antes do fim e complete em intervalos curtos.' },
+];
+---
+<Calc slug="conversor-de-potencia"
+  title="Conversor de potência do micro-ondas: adapte o tempo da receita"
+  h1="Conversor de tempo por potência do micro-ondas"
+  description="A receita foi feita para um micro-ondas de outra potência? Informe o tempo e as duas potências e veja quanto tempo usar no seu aparelho."
+  resumo={[
+    'Tempo novo = <strong>tempo da receita × potência da receita ÷ sua potência</strong>.',
+    'Use a potência de <strong>saída</strong> (output), não a de consumo.',
+    'Micro-ondas mais fraco: <strong>mais tempo</strong>. Mais forte: <strong>menos</strong>.',
+    'Confira <strong>antes do fim</strong> e complete em intervalos curtos.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-cp">
+    <div class="row">
+      <div><label for="cp-t">Tempo da receita (minutos)</label><input id="cp-t" type="number" inputmode="decimal" min="0.1" max="120" step="0.25" value="4" /></div>
+      <div><label for="cp-r">Potência da receita (W)</label><input id="cp-r" type="number" inputmode="numeric" min="300" max="2000" step="50" value="1000" /></div>
+      <div><label for="cp-m">Potência do seu micro-ondas (W)</label><input id="cp-m" type="number" inputmode="numeric" min="300" max="2000" step="50" value="800" /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Tempo no seu micro-ondas:</p>
+      <p class="big" id="cp-res">—</p>
+      <p id="cp-det"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      function fm(x) { var t = Math.round(x * 60), m = Math.floor(t / 60), s = t % 60; return m ? (s ? m + ' min ' + s + ' s' : m + ' min') : s + ' s'; }
+      function calc() {
+        var t = n('cp-t'), r = n('cp-r'), m = n('cp-m'); if (!m) return;
+        var novo = t * r / m;
+        $('cp-res').textContent = fm(novo);
+        $('cp-det').textContent = (m < r ? 'Seu aparelho é mais fraco: ' : m > r ? 'Seu aparelho é mais forte: ' : 'Mesma potência: ') + 'confira em ' + fm(novo * 0.85) + ' e complete em intervalos de 15 a 30 segundos.';
+      }
+      document.querySelectorAll('#calc-cp input').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="tabela">Tabela rápida (receita escrita para 1.000 W)</h2>
+  <table>
+    <thead><tr><th>Tempo da receita</th><th>700 W</th><th>800 W</th><th>900 W</th><th>1.100 W</th></tr></thead>
+    <tbody>
+      <tr><td>1 min</td><td>1 min 26 s</td><td>1 min 15 s</td><td>1 min 7 s</td><td>55 s</td></tr>
+      <tr><td>2 min</td><td>2 min 51 s</td><td>2 min 30 s</td><td>2 min 13 s</td><td>1 min 49 s</td></tr>
+      <tr><td>5 min</td><td>7 min 9 s</td><td>6 min 15 s</td><td>5 min 33 s</td><td>4 min 33 s</td></tr>
+      <tr><td>10 min</td><td>14 min 17 s</td><td>12 min 30 s</td><td>11 min 7 s</td><td>9 min 5 s</td></tr>
+    </tbody>
+  </table>
+  <p>Entenda os níveis de potência em <a href="/tempo-e-potencia/potencia-do-micro-ondas/">potência do micro-ondas: o que significa e como usar</a>.</p>
+  <Callout tipo="dica"><p>Não sabe a potência de saída do seu? Procure no manual ou na etiqueta da parte de trás ou de dentro da porta. Na falta dela, um aparelho com 1.200 W de consumo costuma entregar algo entre 700 e 900 W de saída.</p></Callout>
+</Calc>

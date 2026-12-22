@@ -1,0 +1,106 @@
+---
+title: "Ovo no micro-ondas: mexido, omelete e ovo pochê sem explodir"
+seoTitle: "Ovo no micro-ondas: mexido, omelete e pochê sem explodir"
+description: "Como fazer ovo no micro-ondas com segurança: ovo mexido, omelete e ovo pochê. Tempos, por que o ovo explode e por que nunca usar ovo com casca."
+categoria: receitas
+subcategoria: "Café da manhã"
+palavraChave: "ovo no micro-ondas"
+palavrasSecundarias: ["como fazer ovo no micro-ondas", "ovo mexido no micro-ondas", "omelete no micro-ondas", "quanto tempo cozinhar ovo no micro-ondas", "ovo cozido no micro-ondas explode"]
+tags: ["receita", "ovo", "omelete", "café da manhã", "segurança"]
+imagem: "/img/capas/ovo-no-micro-ondas.webp"
+imagemAlt: "Ilustração de um ovo frito ao lado de um micro-ondas"
+tipo: receita
+popular: 90
+respostaCurta: "Ovo mexido com 2 ovos leva de 1 min 30 s a 2 min na potência alta, mexendo a cada 30 segundos; omelete de 2 ovos na omeleteira, de 1 min 30 s a 2 min 30 s. Sempre fure a gema e nunca coloque ovo com casca no micro-ondas: o vapor preso faz o ovo explodir, às vezes depois de sair do aparelho."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Mexido (2 ovos):</strong> 1 min 30 s a 2 min, mexendo a cada 30 s."
+  - "<strong>Omelete (2 ovos):</strong> 1 min 30 s a 2 min 30 s na omeleteira."
+  - "<strong>Gema inteira:</strong> fure sempre com um garfo."
+  - "<strong>Ovo com casca:</strong> nunca. Explode."
+receita:
+  porcoes: "1 pessoa"
+  preparo: "2 min"
+  tempoTotal: "1 min 30 s a 2 min"
+  temperatura: "Alta (100%)"
+  ingredientes:
+    - "2 ovos"
+    - "1 colher (sopa) de leite (opcional)"
+    - "Sal e pimenta a gosto"
+    - "1 colher (chá) de manteiga para untar"
+  passos:
+    - "Unte uma caneca grande ou tigela com a manteiga."
+    - "Quebre os ovos, junte o leite e o sal e bata com um garfo."
+    - "Leve na potência alta por 30 segundos e mexa."
+    - "Repita de 30 em 30 segundos, mexendo, até completar de 1 min 30 s a 2 min."
+    - "Tire quando ainda estiver um pouco úmido: ele termina de cozinhar fora do micro-ondas."
+faq:
+  - q: "Por que o ovo explode no micro-ondas?"
+    a: "A água dentro do ovo vira vapor rápido. Na casca ou dentro da membrana da gema, esse vapor fica preso e a pressão rompe tudo de uma vez. Pode acontecer até depois de tirar o ovo do aparelho, ao cortar ou morder."
+  - q: "Pode cozinhar ovo com casca no micro-ondas?"
+    a: "Não. Ovo com casca, cru ou já cozido, pode explodir dentro do aparelho ou na sua mão e causar queimaduras. Para ovo cozido, use a panela. Para reaquecer ovo cozido, corte em pedaços antes."
+  - q: "Quanto tempo leva omelete no micro-ondas?"
+    a: "Com 2 ovos na omeleteira própria, de 1 min 30 s a 2 min 30 s na potência alta. Recheios como queijo e presunto podem pedir alguns segundos a mais."
+  - q: "Como fazer ovo pochê no micro-ondas?"
+    a: "Coloque cerca de 1/2 xícara de água em uma caneca, quebre o ovo dentro, fure a gema com um palito e cubra com um pires. Aqueça na potência média (50%) por 1 min a 1 min 30 s, conferindo de 15 em 15 segundos até a clara firmar. Faça com cuidado: o risco de estourar existe."
+relacionados:
+  - acessorios-para-micro-ondas
+  - cuscuz-no-micro-ondas
+  - o-que-nao-pode-colocar-no-micro-ondas
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { TEMPOS, fmtPot, fmtFaixaMin } from '../../data/tempos';
+
+Ovo no micro-ondas é rápido e suja pouca louça, mas tem uma regra que não pode ser quebrada: **o vapor precisa ter por onde sair**. Respeitando isso, dá para fazer ovo mexido, omelete e até ovo pochê em poucos minutos.
+
+<Callout tipo="perigo" titulo="Nunca coloque ovo com casca">
+  <p>Ovo com casca, cru ou cozido, pode explodir dentro do micro-ondas ou depois de sair, ao ser cortado ou mordido, espirrando gema fervendo. Isso também vale para gema inteira: <strong>fure sempre</strong> com um garfo ou palito.</p>
+</Callout>
+
+## Tempos de referência
+
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Preparo</th><th>Potência</th><th>Tempo</th><th>Durante</th></tr></thead>
+    <tbody>{TEMPOS.filter((t) => t.grupo === 'Ovos').map((t) => <tr><td>{t.nome}</td><td>{fmtPot(t.potencia)}</td><td>{fmtFaixaMin(t.min)}</td><td>{t.mexer}</td></tr>)}</tbody>
+  </table>
+</div>
+
+Valores para micro-ondas de 800 a 1.000 W de saída.
+
+## Ovo mexido cremoso
+
+O segredo é **mexer a cada 30 segundos** e tirar antes de ficar seco. O calor residual termina o cozimento. Um pouco de leite ou requeijão deixa mais cremoso. A receita completa está na ficha acima.
+
+## Omelete na omeleteira
+
+A omeleteira para micro-ondas tem duas metades que se fecham, formando a omelete dobrada. É barata e prática para o café da manhã.
+
+1. Bata 2 ovos com sal e, se quiser, recheio picado (queijo, presunto, tomate, cebolinha).
+2. Despeje nas duas metades da omeleteira untada.
+3. Leve na potência alta por 1 min 30 s a 2 min 30 s.
+4. Feche, espere 30 segundos e desenforme.
+
+<ProdutoRanking posicao={1} id="m42" nome="Forma para ovos e omelete Nitron" resumo="Forma para ovos e omeletes no micro-ondas, com nota 4,8 e preço baixo no levantamento." pros={["Barata", "Faz omelete e ovo em formato redondo"]} contras={["Plástico: siga a indicação de uso do fabricante"]} paraQuem="Café da manhã rápido." />
+
+<ProdutoRanking posicao={2} id="m44" nome="Omeleteira dupla Plasútil" resumo="Omeleteira dupla livre de BPA, segundo o anúncio, com nota 4,8." pros={["Duas omeletes de uma vez"]} contras={["Poucas avaliações"]} paraQuem="Duas pessoas." />
+
+## Ovo "frito" no prato
+
+Unte um prato raso com manteiga, quebre o ovo, **fure a gema** e cubra com tampa própria. Potência média (50%) por 1 min a 1 min 30 s, conferindo de 15 em 15 segundos até a clara firmar. Não fica dourado como na frigideira, mas resolve.
+
+## Ovo pochê na caneca
+
+Veja o passo a passo na pergunta frequente abaixo. É o preparo com mais risco de estourar, por isso use potência média, fure a gema e cubra a caneca.
+
+## Reaquecer ovo cozido
+
+Corte o ovo em fatias ou pedaços antes de aquecer. Inteiro, mesmo sem casca, a gema pode estourar.
+
+## Por que o ovo fica borrachudo
+
+Passou do ponto. A proteína da clara endurece rápido no micro-ondas. Use tempos curtos, mexa (no mexido) e tire ainda úmido.
+
+Para outras proibições, veja [o que não pode colocar no micro-ondas](/guia-de-alimentos/o-que-nao-pode-colocar-no-micro-ondas/).

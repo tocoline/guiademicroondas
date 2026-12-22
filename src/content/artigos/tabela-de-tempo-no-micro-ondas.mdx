@@ -1,0 +1,99 @@
+---
+title: "Tabela de tempo no micro-ondas: reaquecer, descongelar e cozinhar"
+seoTitle: "Tabela de tempo no micro-ondas: quanto tempo para cada alimento"
+description: "Quanto tempo no micro-ondas? Tabela com tempo e potência para reaquecer comida, descongelar carne, fazer pipoca, arroz, ovo, legumes, brigadeiro e aquecer leite."
+categoria: tempo-e-potencia
+subcategoria: "Tabelas"
+palavraChave: "tabela de tempo no micro-ondas"
+palavrasSecundarias: ["quanto tempo no micro-ondas", "tempo para esquentar comida no micro-ondas", "quanto tempo esquentar leite no micro-ondas", "tempo de descongelar no micro-ondas", "potência do micro-ondas para cada alimento"]
+tags: ["tabela", "tempo", "potência", "reaquecer", "descongelar"]
+imagem: "/img/capas/tabela-de-tempo-no-micro-ondas.webp"
+imagemAlt: "Ilustração de um micro-ondas com relógio ao lado"
+tipo: tabela
+popular: 100
+destaque: true
+calculadora: tempo-no-micro-ondas
+respostaCurta: "Em um micro-ondas de 800 a 1.000 W, um prato de comida leva de 1 min 30 s a 3 min na potência alta, uma xícara de leite de 1 min a 1 min 30 s, pipoca de pacote de 2 a 4 min e 500 g de carne moída levam de 8 a 12 min para descongelar a 30%. Mexa ou vire na metade do tempo e ajuste para o seu aparelho e a quantidade."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Prato de comida:</strong> 1 min 30 s a 3 min, potência alta."
+  - "<strong>Leite (200 ml):</strong> 1 min a 1 min 30 s."
+  - "<strong>Descongelar 500 g de carne:</strong> 8 a 12 min a 30%."
+  - "Tempos para micro-ondas de 800 a 1.000 W de saída: compactos podem precisar de mais."
+faq:
+  - q: "Quanto tempo esquentar comida no micro-ondas?"
+    a: "Um prato de comida de uma porção leva de 1 min 30 s a 3 min na potência alta. Espalhe a comida pelas bordas, cubra com tampa própria e mexa na metade. Confira se ficou bem quente no centro."
+  - q: "Quanto tempo esquentar leite no micro-ondas?"
+    a: "Uma xícara de 200 ml leva de 1 min a 1 min 30 s na potência alta. Pare antes de ferver e mexa antes de beber, porque pode haver pontos mais quentes."
+  - q: "Qual a potência para descongelar no micro-ondas?"
+    a: "Use 30% ou a tecla descongelar. Para 500 g de carne moída ou frango em pedaços, de 8 a 12 minutos, virando e separando as partes a cada 3 a 4 minutos."
+  - q: "Por que a comida fica fria no meio?"
+    a: "As ondas penetram só alguns centímetros. O centro esquenta por condução, por isso pratos muito cheios ou empilhados ficam frios no meio. Espalhe a comida em camada fina, deixe um buraco no centro e deixe descansar 1 minuto."
+  - q: "Os tempos valem para qualquer micro-ondas?"
+    a: "São um ponto de partida para aparelhos de 800 a 1.000 W de saída. Compactos de 700 W precisam de alguns segundos a mais. Use a calculadora de tempo para ajustar pela potência do seu aparelho."
+relacionados:
+  - potencia-do-micro-ondas
+  - como-descongelar-no-micro-ondas
+  - pipoca-no-micro-ondas
+---
+import Callout from '../../components/Callout.astro';
+import { TEMPOS, GRUPOS, fmtPot, fmtFaixaMin } from '../../data/tempos';
+
+Esta é a tabela de referência do Guia de Micro-ondas: os mesmos tempos aparecem na calculadora, nas receitas e na página inicial. Os valores são para **micro-ondas de 800 a 1.000 W de potência de saída** e quantidades indicadas em cada linha. Use como ponto de partida e confira antes do fim, porque cada aparelho, recipiente e quantidade muda o resultado.
+
+<Callout tipo="dica" titulo="Ajuste para o seu aparelho">
+  <p>Seu micro-ondas é mais fraco ou mais forte? A <a href="/calculadoras/tempo-no-micro-ondas/">calculadora de tempo no micro-ondas</a> recalcula pela potência e pela quantidade. Para converter o tempo de uma receita feita em outro aparelho, use o <a href="/calculadoras/conversor-de-potencia/">conversor de potência</a>.</p>
+</Callout>
+
+{GRUPOS.map((g) => (
+  <>
+    <h2>{g}</h2>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Alimento</th><th>Potência</th><th>Tempo</th><th>Mexer ou virar</th></tr></thead>
+        <tbody>{TEMPOS.filter((t) => t.grupo === g).map((t) => <tr><td>{t.nome}</td><td>{fmtPot(t.potencia)}</td><td>{fmtFaixaMin(t.min)}</td><td>{t.mexer}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </>
+))}
+
+## Dicas de cada alimento
+
+{TEMPOS.map((t) => <p><strong>{t.nome}:</strong> {t.dica}{t.recipiente ? ` Recipiente: ${t.recipiente}` : ''}</p>)}
+
+## Por que o tempo muda de um micro-ondas para outro
+
+### Potência de saída
+
+É a potência que realmente chega ao alimento. Varia de cerca de 600 a mais de 1.000 W. Um aparelho de 700 W leva cerca de 30% a mais de tempo do que um de 1.000 W para a mesma tarefa. A ficha da loja às vezes mostra a **potência de consumo**, que é maior. Entenda em [potência do micro-ondas](/tempo-e-potencia/potencia-do-micro-ondas/).
+
+### Quantidade
+
+O tempo cresce com a quantidade, mas não em dobro exato: duas porções levam cerca de 1,5 a 1,8 vez o tempo de uma. Por isso a calculadora ajusta pela quantidade.
+
+### Temperatura inicial
+
+Comida que saiu da geladeira demora mais que comida em temperatura ambiente. Congelada, ainda mais: descongele antes ou use a potência baixa.
+
+### Recipiente e formato
+
+Recipientes rasos e largos esquentam mais rápido e por igual. Comida empilhada no centro fica fria no meio.
+
+## Regras de ouro para esquentar por igual
+
+1. **Espalhe pelas bordas** e deixe o centro do prato mais vazio.
+2. **Cubra** com tampa própria para micro-ondas ou papel-toalha: o vapor ajuda a aquecer e evita respingos.
+3. **Mexa ou vire na metade** do tempo.
+4. **Deixe descansar** de 30 segundos a 1 minuto: o calor se espalha.
+5. **Confira o centro**: sobras devem ficar bem quentes por igual, com cerca de 74 °C no meio.
+
+<Callout tipo="perigo" titulo="Líquidos podem ferver de repente">
+  <p>Água aquecida demais em recipiente liso pode ferver de uma vez quando você mexe ou coloca açúcar ou café, espirrando e queimando. Não passe do tempo, deixe descansar alguns segundos e retire com cuidado. Uma colher de pau ou palito de madeira dentro do copo ajuda a evitar isso.</p>
+</Callout>
+
+## Teclas automáticas: vale usar?
+
+As teclas "pipoca", "bebidas" e "reaquecer" são calibradas para quantidades específicas, descritas no manual. Se a sua quantidade é diferente, a tecla pode errar. Para pipoca, por exemplo, é melhor parar pelo som dos estouros. Veja [como fazer pipoca no micro-ondas](/receitas/pipoca-no-micro-ondas/).
+
+Para descongelar com segurança, siga o passo a passo de [como descongelar no micro-ondas](/tempo-e-potencia/como-descongelar-no-micro-ondas/).

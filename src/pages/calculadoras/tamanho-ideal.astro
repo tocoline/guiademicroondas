@@ -1,0 +1,68 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+const faq = [
+  { q: 'Micro-ondas de quantos litros para 2 pessoas?', a: 'Um de 20 litros atende bem 1 ou 2 pessoas que usam o micro-ondas principalmente para reaquecer, descongelar e fazer pipoca. Se vocês cozinham no micro-ondas ou usam travessas, 25 a 30 litros dão mais folga.' },
+  { q: 'Micro-ondas de quantos litros para família?', a: 'Para 3 a 5 pessoas, 30 a 34 litros é o tamanho mais equilibrado: o prato giratório é maior e cabem travessas e refratários.' },
+  { q: 'O que importa mais: litros ou prato giratório?', a: 'Para o dia a dia, o diâmetro do prato giratório. É ele que define se a sua travessa ou prato grande cabe girando. Confira na ficha técnica antes de comprar.' },
+];
+---
+<Calc slug="tamanho-ideal"
+  title="Micro-ondas de quantos litros? Calculadora de tamanho ideal"
+  h1="Calculadora de tamanho ideal de micro-ondas"
+  description="Informe quantas pessoas comem em casa, como você usa o micro-ondas e o espaço disponível e descubra quantos litros ele deve ter, com os modelos mais vendidos nessa faixa."
+  resumo={[
+    '1 a 2 pessoas, reaquecer: <strong>20 a 23 L</strong>.',
+    '2 a 4 pessoas ou cozinhar: <strong>25 a 30 L</strong>.',
+    'Família e travessas: <strong>30 a 34 L</strong>.',
+    'Confira o <strong>prato giratório</strong> e as medidas externas.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-ti">
+    <div class="row">
+      <div><label for="ti-p">Pessoas em casa</label><input id="ti-p" type="number" inputmode="numeric" min="1" max="12" step="1" value="3" /></div>
+      <div><label for="ti-u">Como você mais usa</label>
+        <select id="ti-u"><option value="0">Reaquecer, descongelar, pipoca</option><option value="1" selected>Também cozinho no micro-ondas</option><option value="2">Travessas grandes, assados com grill</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="ti-e">Espaço disponível</label><select id="ti-e"><option value="0">Pouco (bancada pequena)</option><option value="1" selected>Normal</option><option value="2">Armário planejado (embutir)</option></select></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Capacidade recomendada:</p>
+      <p class="big" id="ti-res">—</p>
+      <p id="ti-det"></p>
+      <p><a id="ti-link" href="/comparar/">Ver modelos nessa faixa no comparador →</a></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function calc() {
+        var p = Math.max(1, parseInt($('ti-p').value) || 1), u = +$('ti-u').value, e = +$('ti-e').value;
+        var pts = p + u * 1.5;
+        var min, max, txt;
+        if (pts <= 2.5) { min = 20; max = 23; txt = 'compacto'; }
+        else if (pts <= 4.5) { min = 25; max = 30; txt = 'médio'; }
+        else { min = 30; max = 34; txt = 'grande'; }
+        if (e === 0 && min > 20) { txt += ' (se faltar espaço, um de 20 a 23 L resolve para reaquecer)'; }
+        $('ti-res').textContent = min + ' a ' + max + ' litros';
+        $('ti-det').textContent = 'Faixa: micro-ondas ' + txt + '. ' + (e === 2 ? 'Para armário planejado, veja os modelos de embutir e confira as medidas do nicho. ' : '') + (u === 2 ? 'Para gratinar, considere um modelo com grill. ' : '') + 'Confira o diâmetro do prato giratório.';
+        $('ti-link').href = e === 2 ? '/comparar/?tipo=embutir' : '/comparar/?min=' + min + '&max=' + (max === 30 ? 31 : max);
+      }
+      document.querySelectorAll('#calc-ti input, #calc-ti select').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="faixas">Tabela de tamanhos</h2>
+  <table>
+    <thead><tr><th>Pessoas e uso</th><th>Capacidade</th><th>Prato giratório típico</th></tr></thead>
+    <tbody>
+      <tr><td>1 a 2, reaquecer e pipoca</td><td>20 a 23 L</td><td>24 a 27 cm</td></tr>
+      <tr><td>2 a 4, também cozinha</td><td>25 a 30 L</td><td>28 a 31 cm</td></tr>
+      <tr><td>Família, travessas</td><td>30 a 34 L</td><td>31 a 33 cm</td></tr>
+    </tbody>
+  </table>
+  <h2 id="mais-vendidos">Mais vendidos no Mercado Livre</h2>
+  <TabelaComparativa titulo="Micro-ondas mais populares no Mercado Livre" limite={10} />
+  <p>Leia o guia completo: <a href="/dicas/tamanho-ideal-de-micro-ondas/">qual o tamanho ideal de micro-ondas</a>.</p>
+</Calc>

@@ -1,0 +1,106 @@
+---
+title: "Potência do micro-ondas: o que é, como saber a do seu e como usar cada nível"
+seoTitle: "Potência do micro-ondas: como saber, níveis e quando usar"
+description: "Qual a potência do micro-ondas? Entenda potência de consumo e de saída, como descobrir a do seu aparelho e quando usar 100%, 70%, 50% ou 30% (descongelar)."
+categoria: tempo-e-potencia
+subcategoria: "Potência"
+palavraChave: "potência do micro-ondas"
+palavrasSecundarias: ["potência máxima do micro-ondas", "potência média do micro-ondas", "quantos watts tem um micro-ondas", "potência do micro-ondas para derreter chocolate", "como mudar a potência do micro-ondas"]
+tags: ["potência", "watts", "níveis", "derreter chocolate"]
+imagem: "/img/capas/potencia-do-micro-ondas.webp"
+imagemAlt: "Ilustração de um micro-ondas mostrando 100% no visor e um relógio"
+tipo: guia
+popular: 85
+calculadora: conversor-de-potencia
+respostaCurta: "A maioria dos micro-ondas domésticos tem potência de saída entre 700 e 1.000 W e potência de consumo entre 1.100 e 1.500 W. A potência alta (100%) serve para reaquecer, cozinhar e líquidos; a média (50%) para derreter chocolate e manteiga; e a baixa (30%) para descongelar. O valor exato do seu aparelho está na etiqueta atrás ou dentro da porta e no manual."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Saída:</strong> 700 a 1.000 W (o que chega ao alimento)."
+  - "<strong>Consumo:</strong> 1.100 a 1.500 W (o que sai da tomada)."
+  - "<strong>100%:</strong> reaquecer e cozinhar. <strong>50%:</strong> derreter. <strong>30%:</strong> descongelar."
+  - "Confira a etiqueta do aparelho: a ficha da loja mistura os dois valores."
+faq:
+  - q: "Como saber a potência do meu micro-ondas?"
+    a: "Procure a etiqueta de identificação, geralmente atrás do aparelho ou na moldura interna da porta. Ela costuma trazer a potência de entrada (consumo) e, em muitos modelos, a potência de saída. O manual também informa."
+  - q: "Qual a potência para derreter chocolate no micro-ondas?"
+    a: "Use 50% (potência média). Derreta 100 g por 1 min 30 s a 2 min 30 s, mexendo a cada 30 segundos, e pare quando ainda houver pedaços: eles derretem com o calor residual."
+  - q: "O que significa potência média no micro-ondas?"
+    a: "Significa que o magnetron liga e desliga em ciclos, ficando ligado cerca de metade do tempo. A comida aquece mais devagar e por igual, sem queimar bordas."
+  - q: "Micro-ondas mais potente é melhor?"
+    a: "Mais potência de saída esquenta mais rápido, mas não é tudo. Para quem reaquece porções do dia a dia, a diferença entre 800 e 1.000 W é de alguns segundos. Tamanho, prato e recursos costumam pesar mais na escolha."
+  - q: "Como mudar a potência do micro-ondas?"
+    a: "Na maioria dos modelos digitais, aperte a tecla Potência (ou Nível) uma ou mais vezes antes de digitar o tempo; o visor mostra o nível escolhido. Em modelos com botão giratório, gire até o nível. Veja o manual do seu aparelho."
+relacionados:
+  - tabela-de-tempo-no-micro-ondas
+  - como-descongelar-no-micro-ondas
+  - quanto-gasta-um-micro-ondas
+---
+import Callout from '../../components/Callout.astro';
+import { TEMPOS, fmtPot, fmtFaixaMin } from '../../data/tempos';
+
+"Quantos watts tem o seu micro-ondas?" parece uma pergunta simples, mas a resposta depende de qual potência você está olhando. Entender isso ajuda a acertar o tempo das receitas e a comparar aparelhos na hora da compra.
+
+## Potência de consumo x potência de saída
+
+- **Potência de consumo (entrada):** é o que o micro-ondas puxa da tomada. Fica, em geral, entre 1.100 e 1.500 W. É a que importa para a conta de luz.
+- **Potência de saída (útil):** é a energia que vira micro-ondas e chega ao alimento. Fica, em geral, entre 700 e 1.000 W. É a que importa para o tempo de preparo.
+
+A diferença entre as duas se perde como calor no magnetron, no transformador e na ventilação. **As fichas de lojas misturam os dois números**: no nosso levantamento, há micro-ondas de 20 litros com "620 W" e outros com "1.300 W" na ficha, e os dois esquentam de forma parecida. Por isso, nas nossas tabelas chamamos o valor de "potência (ficha)".
+
+<Callout tipo="dica" titulo="Onde achar o valor certo">
+  <p>Veja a etiqueta do aparelho (atrás ou na moldura interna da porta) e o manual. Muitos manuais informam "potência de saída" ou "potência de micro-ondas" separadamente da "potência de entrada".</p>
+</Callout>
+
+## Os níveis de potência
+
+O micro-ondas não muda a intensidade das ondas: nos níveis mais baixos, **o magnetron liga e desliga em ciclos**. Em 50%, ele fica ligado cerca de metade do tempo. Isso dá tempo para o calor se espalhar e evita bordas queimadas e centro frio.
+
+| Nível | Uso | Exemplos da nossa tabela |
+|---|---|---|
+| Alta (100%) | Reaquecer, cozinhar, líquidos, pipoca | Prato de comida, leite, arroz, pipoca |
+| Média-alta (70%) | Reaquecer porções densas sem ressecar | Lasanha, carnes em molho |
+| Média (50%) | Derreter, cozinhar devagar | Manteiga, chocolate |
+| Baixa / descongelar (30%) | Descongelar, amolecer | Carne moída, frango, pão |
+
+## Tempos por nível, direto da nossa tabela
+
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Alimento</th><th>Potência</th><th>Tempo</th></tr></thead>
+    <tbody>{TEMPOS.filter((t) => ['prato-feito', 'leite', 'manteiga', 'chocolate', 'carne-moida-descongelar', 'pipoca-pacote'].includes(t.slug)).map((t) => <tr><td>{t.nome}</td><td>{fmtPot(t.potencia)}</td><td>{fmtFaixaMin(t.min)}</td></tr>)}</tbody>
+  </table>
+</div>
+
+Tabela completa em [tabela de tempo no micro-ondas](/tempo-e-potencia/tabela-de-tempo-no-micro-ondas/).
+
+## Como converter o tempo de uma receita
+
+Se uma receita foi feita em um micro-ondas de 1.000 W e o seu tem 700 W, o tempo precisa aumentar. A regra aproximada é:
+
+**tempo no seu aparelho = tempo da receita × potência da receita ÷ potência do seu aparelho**
+
+Exemplo: 2 minutos a 1.000 W viram cerca de 2 min 50 s a 700 W. O [conversor de potência](/calculadoras/conversor-de-potencia/) faz a conta para você.
+
+## Teste caseiro para estimar a potência de saída
+
+Se você não encontra o valor, dá para estimar:
+
+1. Coloque 1 litro de água da torneira em uma jarra de vidro própria para micro-ondas e meça a temperatura com um termômetro culinário.
+2. Aqueça na potência máxima por exatamente 1 minuto.
+3. Mexa e meça de novo.
+4. Multiplique a diferença de temperatura (em °C) por cerca de 70. Uma subida de 12 °C indica algo perto de 840 W.
+
+É uma estimativa: a jarra e as perdas de calor mudam o resultado. Mas ajuda a saber se o seu aparelho é "fraco" ou "forte".
+
+<Callout tipo="atencao" titulo="Cuidado ao tirar a jarra">
+  <p>A jarra e a água ficam quentes. Use luva ou pano seco. Nunca aqueça água por muito mais tempo do que o necessário (risco de fervura repentina).</p>
+</Callout>
+
+## Potência e conta de luz
+
+Para a conta de luz vale a potência de consumo. Um micro-ondas de 1.400 W ligado 15 minutos por dia consome cerca de 10,5 kWh por mês. Faça a sua conta em [quanto gasta um micro-ondas](/dicas/quanto-gasta-um-micro-ondas/).
+
+## Potência na hora de comprar
+
+Entre modelos domésticos, a diferença de potência raramente é decisiva. Olhe primeiro o tamanho, o prato e os recursos. Compare em [melhor micro-ondas 2027](/comparativos/melhor-micro-ondas-2027/).

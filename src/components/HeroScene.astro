@@ -1,0 +1,42 @@
+---
+// Cena animada do topo da home: um micro-ondas na bancada, com prato girando, luz interna e vapor saindo da tigela.
+// SVG inline (sem imagens externas). As animações pausam para quem prefere reduzir movimento.
+const vapores = [0, 1, 2].map((i) => `<path class="vapor v${i}" d="M${1050 + i * 34} 520 c -14 -24 14 -40 0 -64 s 14 -40 0 -64" />`).join('');
+---
+<svg class="hero-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="hs-luz" cx="70%" cy="45%" r="60%"><stop offset="0" stop-color="#173A5C"/><stop offset=".55" stop-color="#0E2236"/><stop offset="1" stop-color="#081420"/></radialGradient>
+    <linearGradient id="hs-corpo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9EEF3"/><stop offset="1" stop-color="#B9C4CF"/></linearGradient>
+    <linearGradient id="hs-bancada" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4A5A"/><stop offset="1" stop-color="#222D38"/></linearGradient>
+    <radialGradient id="hs-brasa" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD27A" stop-opacity=".9"/><stop offset="1" stop-color="#FFB547" stop-opacity=".25"/></radialGradient>
+    <radialGradient id="hs-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5EA2FF" stop-opacity=".35"/><stop offset="1" stop-color="#5EA2FF" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#hs-luz)"/>
+  <g opacity=".06" stroke="#CFE3FF" stroke-width="2">{Array.from({ length: 9 }, (_, i) => <path d={`M0 ${80 + i * 60} H1600`} />)}{Array.from({ length: 14 }, (_, i) => <path d={`M${i * 120} 0 V540`} />)}</g>
+  <ellipse class="brasa" cx="1130" cy="520" rx="440" ry="300" fill="url(#hs-halo)"/>
+  <rect x="0" y="740" width="1600" height="160" fill="url(#hs-bancada)"/>
+  <rect x="0" y="740" width="1600" height="8" fill="#55687C"/>
+  <ellipse cx="1130" cy="748" rx="340" ry="22" fill="#000" opacity=".35"/>
+  <!-- micro-ondas -->
+  <g>
+    <rect x="800" y="380" width="660" height="368" rx="26" fill="url(#hs-corpo)"/>
+    <rect x="830" y="410" width="440" height="308" rx="16" fill="#1B2733"/>
+    <rect x="850" y="430" width="400" height="268" rx="10" fill="url(#hs-brasa)" opacity=".95"/>
+    <ellipse cx="1050" cy="668" rx="150" ry="22" fill="#E5E9EE" opacity=".9"/>
+    <g class="prato"><path d="M960 640 Q1050 700 1140 640 Z" fill="#F7F3EE"/><path d="M960 640 Q1050 610 1140 640" fill="#E8B45A"/></g>
+    <rect x="850" y="430" width="400" height="268" rx="10" fill="none" stroke="#0E1620" stroke-width="10" opacity=".35"/>
+    <rect x="1290" y="410" width="146" height="308" rx="12" fill="#D3DCE5"/>
+    <rect x="1305" y="428" width="116" height="52" rx="8" fill="#0E1620"/>
+    <text class="visor" x="1363" y="466" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="32" font-weight="700" fill="#5EE0A0">1:30</text>
+    {Array.from({ length: 9 }, (_, i) => <rect x={1308 + (i % 3) * 38} y={500 + Math.floor(i / 3) * 40} width="30" height="28" rx="6" fill="#B5C2CF"/>)}
+    <rect x="1308" y="626" width="106" height="34" rx="8" fill="#1D6FE0"/>
+    <circle cx="1363" cy="690" r="10" fill="#5EE0A0" class="led"/>
+  </g>
+  <g fill="none" stroke="#FFF4DE" stroke-width="7" stroke-linecap="round" opacity=".8"><Fragment set:html={vapores} /></g>
+  <!-- caneca e pipoca -->
+  <g transform="translate(330 660)" opacity=".92">
+    <rect x="-60" y="-10" width="120" height="90" rx="14" fill="#E9EEF3"/>
+    <path d="M60 10 q40 0 40 30 t-40 30" fill="none" stroke="#E9EEF3" stroke-width="14"/>
+    {Array.from({ length: 7 }, (_, i) => <circle cx={-44 + i * 15} cy={-16 - (i % 2) * 14} r="16" fill="#FFF6E0"/>)}
+  </g>
+</svg>

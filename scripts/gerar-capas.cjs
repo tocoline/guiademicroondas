@@ -1,0 +1,140 @@
+/**
+ * Gera as capas ilustradas dos artigos (1200x675 WebP), a imagem padrão de compartilhamento (og-default.png, 1200x630)
+ * e o logo (logo.png, 512x512).
+ * Uso: NODE_PATH=$(npm root -g) node scripts/gerar-capas.cjs [slug ...]   (precisa de playwright e python3 com Pillow)
+ * Sem argumentos, gera todas. Com slugs, só as indicadas. Substitua por fotos reais em public/img/capas/<slug>.webp quando tiver.
+ */
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const ROOT = path.join(__dirname, '..');
+const OUT = path.join(ROOT, 'public/img/capas');
+fs.mkdirSync(OUT, { recursive: true });
+
+const NOMES = {
+  comparativos: 'Comparativo', 'marcas-e-modelos': 'Marcas e modelos', 'tempo-e-potencia': 'Tempo e potência', receitas: 'Receita',
+  'guia-de-alimentos': 'Pode ou não pode', acessorios: 'Acessórios', limpeza: 'Limpeza', problemas: 'Problemas e soluções', dicas: 'Dicas',
+};
+const COR = {
+  comparativos: '#FACC15', 'marcas-e-modelos': '#38BDF8', 'tempo-e-potencia': '#5EE0A0', receitas: '#FDBA74', 'guia-de-alimentos': '#22C55E',
+  acessorios: '#C4B5FD', limpeza: '#7DD3FC', problemas: '#F87171', dicas: '#FDE047',
+};
+
+// Micro-ondas de bancada (x, y = canto superior esquerdo, s = escala). conteudo = SVG desenhado dentro da porta (coordenadas locais).
+const mo = (x, y, s = 1, visor = '1:30', conteudo = '', embutir = false) => `<g transform="translate(${x} ${y}) scale(${s})">
+  ${embutir ? '<rect x="-40" y="-40" width="740" height="500" rx="10" fill="#6B4F3A"/><rect x="-20" y="-20" width="700" height="460" rx="6" fill="#4A3628"/>' : '<ellipse cx="330" cy="430" rx="360" ry="22" fill="#000" opacity=".35"/>'}
+  <rect x="0" y="0" width="660" height="420" rx="28" fill="url(#corpo)"/>
+  <rect x="30" y="30" width="440" height="360" rx="16" fill="#1B2733"/>
+  <rect x="50" y="50" width="400" height="320" rx="10" fill="url(#luz)"/>
+  <ellipse cx="250" cy="335" rx="160" ry="22" fill="#E5E9EE" opacity=".85"/>
+  ${conteudo}
+  <rect x="490" y="30" width="146" height="360" rx="12" fill="#D3DCE5"/>
+  <rect x="505" y="48" width="116" height="56" rx="8" fill="#0E1620"/>
+  <text x="563" y="88" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="32" font-weight="700" fill="#5EE0A0">${visor}</text>
+  ${Array.from({ length: 9 }, (_, i) => `<rect x="${508 + (i % 3) * 38}" y="${124 + Math.floor(i / 3) * 42}" width="30" height="30" rx="6" fill="#B5C2CF"/>`).join('')}
+  <rect x="508" y="254" width="106" height="36" rx="8" fill="#1D6FE0"/>
+  <rect x="505" y="310" width="116" height="60" rx="10" fill="#C3CDD8"/>
+</g>`;
+const tigela = (x, y, cor = '#E8B45A', s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-110 0 Q0 90 110 0 Z" fill="#F7F3EE"/><path d="M-110 0 Q0 -26 110 0" fill="${cor}"/></g>`;
+const vapor = (x, y) => `<g fill="none" stroke="#FFF4DE" stroke-width="10" stroke-linecap="round" opacity=".8">${[0, 1, 2].map((i) => `<path d="M${x + i * 40} ${y} c -16 -26 16 -44 0 -70 s 16 -44 0 -70"/>`).join('')}</g>`;
+const pipocas = (x, y, n = 12) => Array.from({ length: n }, (_, i) => `<circle cx="${x + (i % 6) * 34 + (i > 5 ? 17 : 0)}" cy="${y - (i > 5 ? 26 : 0) - (i % 2) * 8}" r="${18 + (i % 3) * 3}" fill="#FFF6E0" stroke="#F2D9A6" stroke-width="3"/>`).join('');
+const ovo = (x, y) => `<g transform="translate(${x} ${y})"><ellipse rx="70" ry="52" fill="#fff"/><circle cx="6" cy="-4" r="26" fill="#FBBF24"/></g>`;
+const relogio = (x, y) => `<g transform="translate(${x} ${y})"><circle r="95" fill="#F0F7FF"/><circle r="95" fill="none" stroke="#38BDF8" stroke-width="14"/><path d="M0 0 V-58 M0 0 L42 24" stroke="#0E2236" stroke-width="12" stroke-linecap="round"/><circle r="10" fill="#0E2236"/></g>`;
+const placa = (x, y, ok) => `<g transform="translate(${x} ${y})"><circle r="70" fill="${ok ? '#22C55E' : '#EF4444'}"/>${ok ? '<path d="M-30 0 l20 22 l42 -46" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M-26 -26 l52 52 M26 -26 l-52 52" stroke="#fff" stroke-width="16" stroke-linecap="round"/>'}</g>`;
+const esponja = (x, y) => `<g transform="translate(${x} ${y}) rotate(-12)"><rect width="190" height="80" rx="16" fill="#FACC15"/><rect y="56" width="190" height="34" rx="12" fill="#22C55E"/></g>${[[x - 30, y - 50, 26], [x + 40, y - 90, 18], [x + 150, y - 60, 30], [x + 210, y - 120, 16]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#E0F2FE" opacity=".85" stroke="#fff" stroke-width="3"/>`).join('')}`;
+const raio = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M20 -120 L-60 20 H0 L-20 120 L60 -20 H0 Z" fill="#FACC15" stroke="#FFF7ED" stroke-width="8" stroke-linejoin="round"/></g>`;
+const coracao = (x, y) => `<g transform="translate(${x} ${y}) scale(1.4)"><path d="M0 30 C -60 -10 -50 -70 0 -40 C 50 -70 60 -10 0 30 Z" fill="#EF4444"/></g>`;
+const trofeu = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-70 -110 H70 V-50 Q70 10 0 20 Q-70 10 -70 -50 Z" fill="#FACC15"/><path d="M-70 -90 q-50 0 -40 40 q10 30 40 30 M70 -90 q50 0 40 40 q-10 30 -40 30" stroke="#FACC15" stroke-width="12" fill="none"/><rect x="-14" y="20" width="28" height="40" fill="#FACC15"/><rect x="-60" y="58" width="120" height="26" rx="8" fill="#B45309"/></g>`;
+const pote = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-90" y="-40" width="180" height="100" rx="18" fill="#DBEAFE" opacity=".85" stroke="#fff" stroke-width="5"/><rect x="-98" y="-58" width="196" height="26" rx="10" fill="#1D6FE0"/></g>`;
+const marmitaAl = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-120 -30 H120 L100 50 H-100 Z" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="6"/><path d="M-130 -40 H130" stroke="#E5E7EB" stroke-width="12" stroke-linecap="round"/></g>`;
+const isopor = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-120" y="-30" width="240" height="90" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="5"/><path d="M-120 -30 L-100 -80 H100 L120 -30" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="5"/></g>`;
+const plastico = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-100" y="-40" width="200" height="100" rx="14" fill="#FDE68A" opacity=".75" stroke="#F59E0B" stroke-width="5"/><rect x="-108" y="-58" width="216" height="24" rx="8" fill="#F97316"/></g>`;
+const omeleteira = (x, y) => `<g transform="translate(${x} ${y})"><ellipse rx="110" ry="40" fill="#F472B6"/><ellipse rx="80" ry="24" fill="#FDE68A"/></g>`;
+const pipoqueira = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-70 -60 L70 -60 L90 70 L-90 70 Z" fill="#EF4444"/>${pipocas(-80, -70, 8)}</g>`;
+const tampa = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-130 30 Q0 -120 130 30 Z" fill="#BFDBFE" opacity=".75" stroke="#fff" stroke-width="5"/><rect x="-20" y="-64" width="40" height="18" rx="9" fill="#1D6FE0"/></g>`;
+const lampada = (x, y) => `<g transform="translate(${x} ${y})"><circle r="70" fill="#FDE047"/><rect x="-30" y="60" width="60" height="40" rx="8" fill="#94A3B8"/></g>`;
+
+function arte(slug, cat) {
+  const s = slug;
+  const T = tigela(250, 320);
+  const M = (visor = '1:30', dentro = T) => mo(800, 380, 0.85, visor, dentro);   // micro-ondas padrão (x 800–1361)
+  const P = (visor = '0:00', dentro = '') => mo(760, 420, 0.75, visor, dentro); // menor, com objeto à direita (x 760–1255)
+  if (s.includes('ou-air-fryer') || s.includes('com-air-fryer')) return mo(760, 420, 0.75, 'AIR') + `<g transform="translate(1290 470) scale(.6)"><path d="M10 90 Q10 20 90 15 L350 15 Q430 20 430 90 L440 520 Q440 548 410 548 L30 548 Q0 548 0 520 Z" fill="#2B3440"/><rect x="85" y="45" width="270" height="105" rx="26" fill="#0E1620"/><text x="220" y="115" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="46" font-weight="700" fill="#FF8A3D">200°</text></g>`;
+  if (s.includes('embutir')) return mo(840, 360, 0.85, '1:30', T, true) + trofeu(1440, 230);
+  if (cat === 'comparativos' || cat === 'marcas-e-modelos') return M() + trofeu(1450, 250);
+  if (s.includes('pipoca')) return M('POP', pipocas(150, 320));
+  if (s.includes('cuscuz') || s.includes('arroz')) return M('3:00', tigela(250, 320, s.includes('cuscuz') ? '#FCD34D' : '#F8FAFC')) + vapor(990, 560);
+  if (s.includes('ovo')) return P('1:00') + ovo(1420, 700);
+  if (s.includes('brigadeiro')) return M('5:00', tigela(250, 320, '#5B3A29')) + vapor(990, 560);
+  if (s.includes('descongelar')) return M('30%', `<rect x="170" y="290" width="160" height="50" rx="10" fill="#BAE6FD"/>`);
+  if (s.includes('potencia') || cat === 'tempo-e-potencia') return M('100%') + relogio(1460, 250);
+  if (s.includes('aluminio')) return P() + marmitaAl(1420, 720) + placa(1460, 260, false);
+  if (s.includes('isopor')) return P() + isopor(1420, 720) + placa(1460, 260, false);
+  if (s.includes('plastico')) return P() + plastico(1420, 720) + placa(1460, 260, false);
+  if (cat === 'guia-de-alimentos') return M('0:00') + placa(1460, 260, false);
+  if (cat === 'acessorios') return mo(760, 460, 0.6, '1:30', '') + tampa(1330, 560) + pipoqueira(1460, 735) + pote(1290, 760, 0.6);
+  if (cat === 'limpeza') return P() + esponja(1300, 700);
+  if (s.includes('faisca')) return M('Err', raio(250, 200, 0.9));
+  if (s.includes('prato')) return M() + `<g transform="translate(1460 260)"><circle r="80" fill="none" stroke="#FACC15" stroke-width="16" stroke-dasharray="320 120"/><path d="M60 -70 l30 0 l-10 30" stroke="#FACC15" stroke-width="14" fill="none" stroke-linecap="round"/></g>`;
+  if (cat === 'problemas') return M('Err', '') + placa(1460, 260, false);
+  if (s.includes('saude')) return M() + coracao(1460, 280);
+  if (s.includes('gasta') || s.includes('energia')) return M() + raio(1460, 260);
+  if (s.includes('tamanho')) return mo(760, 560, 0.45, '1:00') + mo(1080, 440, 0.72, '1:30', T);
+  return M() + lampada(1460, 250);
+}
+
+const pagina = (titulo, cat, slug, w, h) => `<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;width:${w}px;height:${h}px;overflow:hidden;font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  .wrap{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 72% 45%,#173A5C 0%,#0E2236 55%,#081420 100%)}
+  svg{position:absolute;inset:0}
+  .txt{position:absolute;left:64px;top:64px;width:${Math.round(w * 0.42)}px;color:#fff}
+  .pill{display:inline-block;background:${COR[cat] || '#F97316'};color:#0E1620;font-weight:800;font-size:${Math.round(w / 56)}px;letter-spacing:.06em;text-transform:uppercase;padding:8px 18px;border-radius:999px}
+  h1{font-size:${titulo.length > 60 ? Math.round(w / 21) : Math.round(w / 18)}px;line-height:1.08;margin:22px 0 0;font-weight:850;letter-spacing:-.01em;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+  .marca{position:absolute;left:64px;bottom:44px;color:#DCEBFF;font-weight:700;font-size:${Math.round(w / 52)}px;letter-spacing:.08em}
+  .marca b{color:#5EA2FF}
+</style></head><body><div class="wrap">
+<svg viewBox="0 0 1600 900" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="corpo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2F6"/><stop offset="1" stop-color="#B9C4CF"/></linearGradient>
+  <radialGradient id="luz" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#F59E0B" stop-opacity=".55"/></radialGradient>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5EA2FF" stop-opacity=".35"/><stop offset="1" stop-color="#5EA2FF" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="1060" cy="520" rx="560" ry="360" fill="url(#halo)"/>
+  <rect x="0" y="808" width="1600" height="92" fill="#2B3947"/><rect x="0" y="808" width="1600" height="7" fill="#55687C"/>
+  ${arte(slug, cat)}
+</svg>
+${titulo ? `<div class="txt"><span class="pill">${NOMES[cat] || 'Guia'}</span><h1>${titulo}</h1></div>` : ''}
+<div class="marca">GUIA DE <b>MICRO-ONDAS</b></div>
+</div></body></html>`;
+
+const tituloCurto = (t) => t.replace(/:.*$/, '').replace(/\?.*$/, '?').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+
+(async () => {
+  const dir = path.join(ROOT, 'src/content/artigos');
+  const so = process.argv.slice(2);
+  const itens = fs.readdirSync(dir).filter((f) => f.endsWith('.mdx')).map((f) => {
+    const s = fs.readFileSync(path.join(dir, f), 'utf8');
+    return { slug: f.replace('.mdx', ''), cat: (s.match(/^categoria: (.+)$/m) || [])[1], titulo: (s.match(/^title: "(.+)"$/m) || [])[1] };
+  }).filter((it) => !so.length || so.includes(it.slug));
+  const b = await chromium.launch();
+  const conv = (png, out, size, fmt) => execFileSync('python3', ['-c', `from PIL import Image; im=Image.open('${png}').convert('RGB'); im=im.resize((${size}), Image.LANCZOS); im.save('${out}','${fmt}'${fmt === 'WEBP' ? ',quality=82,method=6' : ''})`]);
+  for (const it of itens) {
+    const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+    await p.setContent(pagina(tituloCurto(it.titulo), it.cat, it.slug, 1600, 900));
+    const png = path.join(OUT, it.slug + '.png');
+    await p.screenshot({ path: png });
+    conv(png, path.join(OUT, it.slug + '.webp'), '1200,675', 'WEBP');
+    fs.unlinkSync(png); await p.close();
+    console.log('ok', it.slug);
+  }
+  if (!so.length) {
+    // Imagem padrão de compartilhamento (1200x630)
+    const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+    await p.setContent(pagina('Compare os micro-ondas mais vendidos e acerte no preparo', 'comparativos', 'og', 1200, 630));
+    const png = path.join(ROOT, 'public/img/og-tmp.png');
+    await p.screenshot({ path: png }); conv(png, path.join(ROOT, 'public/img/og-default.png'), '1200,630', 'PNG'); fs.unlinkSync(png); await p.close();
+    // Logo 512x512
+    const l = await b.newPage({ viewport: { width: 512, height: 512 } });
+    await l.setContent(`<html><body style="margin:0">${fs.readFileSync(path.join(ROOT, 'public/favicon.svg'), 'utf8').replace('<svg ', '<svg width="512" height="512" ')}</body></html>`);
+    await l.screenshot({ path: path.join(ROOT, 'public/img/logo.png'), omitBackground: true }); await l.close();
+    console.log('ok og-default + logo');
+  }
+  await b.close();
+})();

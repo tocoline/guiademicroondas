@@ -1,0 +1,49 @@
+/p/MLB6309816~4.9~73359~505.75~20 L~1,3 kW~Electrolux~MTO30~De bancada~Não~Não~24,5 cm~A~Sim~818175-MLA108913885928_032026-O.webp~Micro-ondas Electrolux 20L Branco com Função Tira Odor e Descongelar MTO30
+/p/MLB17484025~4.8~39612~629.53~20 L~1,1 kW~Philco~PMO23EB~De bancada~Não~Sim~25 cm~A~Sim~672560-MLA99502210056_112025-O.webp~Micro-ondas Philco PMO23EB Limpa Fácil 20 Litros Potência de 1100W Cor Branco
+/p/MLB18232957~4.8~33289~799~20 L~1,1 kW~Philco~PMO23BB~De bancada~Não~Não~25 cm~A~Sim~898200-MLA99987754763_112025-O.webp~Micro-ondas Philco 20L Branco Pintura Limpa Fácil PMO23B
+/p/MLB6207755~4.9~28096~1149~20 L~620 W~Consul~CM020BF~De bancada~Não~Sim~24,5 cm~B~Sim~770046-MLA99932123957_112025-O.webp~Micro-ondas CM020BF 20 Litros Espelhado com Função Descongelar Cor Cinza e Inox Consul
+/p/MLB6156495~4.9~15500~694.06~20 L~620 W~Consul~CMA20BB~De bancada~Não~Não~24,5 cm~~Sim~859210-MLA100038122509_122025-O.webp~Micro-ondas Consul 20L Branco Função Descongelar - CMA20BB
+/p/MLB14671958~4.8~12152~799.48~20 L~1,1 kW~Brastemp~BMS20~De bancada~Não~Sim~24,5 cm~A~Sim~717275-MLA100007772939_122025-O.webp~Micro-ondas Brastemp 20L Inox Espelhado - BMS20AR
+/p/MLB6351928~4.8~5711~1000~20 L~1,15 kW~Electrolux~MT30S~De bancada~Não~Sim~24,5 cm~A~Sim~703552-MLA99894073603_112025-O.webp~Microondas Electrolux MT30S 20 Litros Prata Compacto com Descongelar, Reaquecer e Menu Dia a Dia
+/p/MLB76780230~4.9~1746~445.23~20 L~~Electrolux~ME20B~De bancada~Não~Não~~~Sim~676177-MLA116180493260_092026-O.webp~Micro-ondas Electrolux Efficient 20L Branco Função Descongelar e Receitas Pré-Programadas (ME20B)
+/p/MLB75880612~4.9~734~459~20 L~1,1 kW~Philco~PMO24B~De bancada~Não~Não~~~Sim~685448-MLA113958811422_072026-O.webp~Micro-ondas Philco 20l Branco Pintura Limpa Fácil 1100w Pmo24b 127v
+/p/MLB41673086~4.8~1520~549.90~20 L~1,1 kW~Philco~PMO123~De bancada~Não~Sim~~A~Sim~999902-MLA99986244647_112025-O.webp~Micro-ondas Philco Pmo123 Capacidade 20 Litros 1100w Branco Espelhado Função Tira Odor
+/p/MLB19617680~4.8~67838~603.82~23 L~1,1 kW~Electrolux~ME23S~De bancada~Não~Não~27 cm~A~Sim~789869-MLA99700643206_122025-O.webp~Micro-ondas Electrolux Prata 23L Efficient ME23S 127V
+/p/MLB56461322~4.9~11322~459~20 L~1,05 kW~Midea~MHP20P2~De bancada~Não~Não~25,5 cm~~Sim~615418-MLA92205811532_092025-O.webp~Micro-ondas 20L Preto MasterCook Midea MHP20P2
+/p/MLB53768769~4.9~9526~489~20 L~1,05 kW~Midea~MHP20S2~De bancada~Não~Sim~25,5 cm~~Sim~635356-MLA99476000740_112025-O.webp~Micro-ondas Midea 20L 220V Prata MHP20S2
+/p/MLB23401063~4.8~12610~629~20 L~700 W~Midea~MRAS21~De bancada~Não~Não~25,5 cm~A~Sim~721426-MLA99981786837_112025-O.webp~Micro-ondas MRAS21 20l Branco Porta Preta Minuto Fácil Midea
+/p/MLB17944017~4.8~13267~623.96~27 L~800 W~Panasonic~NN-ST55~De bancada~Não~Sim~28,8 cm~A~Sim~718404-MLA99974677245_112025-O.webp~Micro-ondas Nn-st55lmruk 27 Litros Prata Panasonic
+/p/MLB18363110~4.9~30799~742.60~31 L~1,5 kW~Electrolux~MI41S~De bancada~Não~Sim~31,5 cm~A~Sim~918244-MLA99483224372_112025-O.webp~Micro-ondas MI41S Inox Espelhado Painel Integrado 31 litros Electrolux
+/p/MLB19310684~4.9~36306~557.67~32 L~900 W~Consul~CMS46AR~De bancada~Não~Sim~~A~Sim~770408-MLA118809263756_102026-O.webp~Micro-ondas Consul 32L Cinza Espelhado 900W Menu Fácil CMS46AR
+/p/MLB19119107~4.9~36322~588.05~32 L~900 W~Brastemp~BMS46AB~De bancada~Não~Não~31,5 cm~A~Sim~934673-MLA99506615418_112025-O.webp~Micro-ondas Brastemp 32L Branco com Menu Gourmet - BMS46AB
+/p/MLB9058833~4.8~3097~836.97~32 L~900 W~Brastemp~BMG45AR~De bancada~Sim~Sim~~B~Sim~864536-MLA97664394944_112025-O.webp~Micro-ondas Brastemp 32L Inox Espelhado com Grill - BMG45AR
+/p/MLB15782426~4.8~5527~703.53~30 L~800 W~LG~MS3091B~De bancada~Não~Não~23,98 cm~A~Sim~670034-MLA99974289991_112025-O.webp~Micro-ondas LG 30L Branco Limpa Fácil - 127V
+/p/MLB35726385~4.9~2978~676.20~30 L~800 W~LG~NeoChef MS3033DS~De bancada~Não~Não~30,5 cm~A~Sim~739744-MLA109673031348_042026-O.webp~Micro-ondas NeoChef LG 30L Preto Limpa Fácil - 127V
+/p/MLB18219632~4.9~14050~726.55~34 L~900 W~Panasonic~NN-ST67~De bancada~Não~Sim~31,5 cm~A~Sim~671575-MLA99509474864_112025-O.webp~Micro-ondas Nn-st67l 34 Litros Inox Panasonic
+/p/MLB18324158~4.9~7618~653.80~34 L~900 W~Panasonic~NN-ST65~De bancada~Não~Não~31,5 cm~A~Sim~745163-MLA99472693170_112025-O.webp~Panasonic Nn-st65lwruk 34 Litros Branco
+/p/MLB77083764~4.9~612~673.03~34 L~~Electrolux~ME34B~De bancada~Não~Não~~~Sim~648809-MLA114651185230_082026-O.webp~Micro-ondas Electrolux Efficient 34L Branco Função Descongelar e Receitas Pré-Programadas (ME34B)
+/p/MLB8742310~4.9~50949~949~34 L~1,4 kW~Electrolux~MEO44~De bancada~Não~Não~32,5 cm~A~Sim~889684-MLA99475706302_112025-O.webp~Micro-ondas Electrolux de bancada Branco com Função Tira Odor e Manter Aquecido 34L MEO44
+/p/MLB16000064~4.8~1004~906.85~34 L~1,4 kW~Continental~MC34B~De bancada~Não~Não~32,5 cm~A~Sim~975430-MLA95942613943_102025-O.webp~Micro-ondas Continental Branco 34 Litros com Função Descongelar MC34B
+/p/MLB36704026~4.8~7491~529~33 L~1,4 kW~Britânia~BMO38~De bancada~Não~Sim~~~Sim~716222-MLA99508892580_112025-O.webp~Micro-ondas Britânia BMO38 33 Litros Limpa Fácil 1400W Branco com Preto
+/p/MLB18605552~4.7~504~799.99~34 L~1,4 kW~Philco~PMO34ES~De bancada~Não~Sim~31,5 cm~A~Sim~882350-MLU77402124473_072024-O.webp~Micro-ondas Philco Espelhado 34l (pmo34es)
+/p/MLB16090147~4.9~2742~1339.11~34 L~~Electrolux~ME3EP~De embutir~Não~Não~32,5 cm~A~Sim~859212-MLA99515773914_112025-O.webp~Micro-ondas Electrolux de Embutir Painel Digital Função Tira Odor Preto 34L ME3EP
+/p/MLB21348103~4.9~1544~1480.48~34 L~1,4 kW~Electrolux~ME3BP~De embutir~Não~Não~31,5 cm~A~Sim~944917-MLA99925689909_112025-O.webp~Micro-ondas de Embutir Electrolux 34L Preto Experience com Descongelamento Assistido ME3BP
+/p/MLB19511953~4.9~1547~1350.09~32 L~1,4 kW~Consul~CM146AE~De embutir~Não~Não~~A~Sim~854835-MLA99440193966_112025-O.webp~Micro-ondas Consul de Embutir 32L Preto - CM146AE
+/p/MLB19512013~4.9~1716~1884.26~32 L~1,4 kW~Brastemp~BM146AE~De embutir~Não~Não~~A~Sim~641254-MLA100080544279_122025-O.webp~Micro-ondas Brastemp de Embutir 32L Preto - BM146AE
+/p/MLB6332577~4.6~113~1365.90~30 L~1,4 kW~Philco~PME31BM~De embutir~Não~Sim~~B~Sim~992779-MLA99492461480_112025-O.webp~Micro-ondas Philco De Embutir PME31BM Espelhado 30L Com 1400W
+/p/MLB47423567~4.7~210~1480.10~29 L~900 W~Brastemp~BMC29AE~De bancada~Sim~Não~31,5 cm~~Sim~603387-MLA99463449756_112025-O.webp~Micro-ondas Brastemp Tecnologia Air Fryer Preto 29L - BMC29AE
+/p/MLB75010181~4.9~202~959.90~30 L~1,4 kW~Philco~PMO38A~De bancada~Sim~~~~Sim~750287-MLA114215134389_072026-O.webp~Micro-ondas 4 em 1 Philco 30L Air Fryer Grill PMO38A
+/p/MLB23945790~4.7~548~~30 L~900 W~Panasonic~NN-CD89~De bancada~Sim~Sim~31,5 cm~B~Sim~658593-MLA99457118374_112025-O.webp~Microondas Panasonic 4 Em 1 Airfryer 30l Preto Nn-cd89nbruk
+/p/MLB26272924~4.9~3333~32.39~2,5 L~~Mori~MR1110~~~~~~~890046-MLA92301814262_092025-O.webp~Pipoqueira Silicone 2,5L Refratário Vermelho Mori Pop Modelo Mr1110
+/p/MLB26384300~4.9~703~31.99~2 L~~Unyhome~Retrátil~~~~~~~906457-MLA95639156574_102025-O.webp~Pipoqueira de Silicone Retrátil para Micro-ondas Unyhome Vermelha 2 L
+/p/MLB43819089~4.9~660~26.19~1,8 L~~Smart~Retrátil~~~~~~~780892-MLA100065675267_122025-O.webp~Pipoqueira Silicone Balde Para Pipoca De Microondas Sem Óleo Cor Vermelho
+/p/MLB2115646209~4.8~69~26.88~~~Genérica~1312~~~~~~~614545-MLB83975510263_042025-O.webp~Tampa Protetora Alimentos Microondas Bpa Free Tampa Alta
+/p/MLB2120266598~4.6~179~24.95~~~Santana~20~~~~~~~603230-MLB51553293616_092022-O.webp~Tampa Protetora De Alimentos P/microondas
+/p/MLB39966067~4.9~23~19~~~Home e More~Home~~~~~~~813987-MLA79490744164_102024-O.webp~Tampa Protetora para Micro-ondas Plástica Transparente
+/p/MLB31056982~4.8~176~19~~~Nitron~146~~~~~~~664701-MLA100081932183_122025-O.webp~Forma Para Ovos E Omeletes Microondas Pratico E Rapido
+/p/MLB38100145~4.4~591~21.23~~~Plasvale~Omeleteira~~~~~~~661352-MLA99359435026_112025-O.webp~Omeleteira Forma De Ovos P/ Microondas Bpa Free
+/p/MLB67370535~4.8~21~29.93~~~Plasútil~Dupla~~~~~~~641989-MLA108895108138_032026-O.webp~Omeleteira Dupla para Micro-ondas Plasútil Livre de BPA
+/p/MLB53222689~4.8~105069~106.70~~~Starhouse~640 ml~~~~~~~942823-MLA113526261849_062026-O.webp~Kit 10 Potes Herméticos Vidro 640ml Starhouse Marmita Forno Micro-ondas Airfryer com 4 travas
+/p/MLB65269789~4.9~83812~126~~~Vitrex~640 ml~~~~~~~994871-MLA119301626806_112026-O.webp~Kit 10 Pote De Vidro Marmita Hermético 640ml Freezer Fitness Vitrex
+/p/MLB78457348~4.9~57795~78.35~~~Vitrex~370 ml~~~~~~~718827-MLA121009065709_112026-O.webp~Kit 10 Pote De Vidro Marmita Hermético 370ml Freezer Vitrex
+/p/MLB61673481~4.8~21~39.99~~~FullCapas~34 L~~~~~~~622839-MLA100111332969_122025-O.webp~Capa Protetora Micro-ondas FullCapas 34L Impermeável Preto PVC

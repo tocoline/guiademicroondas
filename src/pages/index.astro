@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import HeroScene from '../components/HeroScene.astro';
+import Carrossel from '../components/Carrossel.astro';
+import SeloML from '../components/SeloML.astro';
+import TabelaComparativa from '../components/TabelaComparativa.astro';
+import { SITE, CATEGORIAS, CATEGORIA_SLUGS, TODAS_FERRAMENTAS, urlFerramenta } from '../site';
+import { VITRINES } from '../data/vitrines';
+import { TEMPOS, fmtFaixaMin, fmtPot } from '../data/tempos';
+import { produtosDaVitrine, airfryersPopulares, AIRFRYERS, porPopularidade, fmtPreco, fmtNum, fmtAval, fmtData, nomeCurto } from '../lib/produtos';
+import { getPublicados, urlArtigo, capa } from '../lib/conteudo';
+
+const artigos = await getPublicados();
+const existe = (href: string) => artigos.some((a) => urlArtigo(a) === href);
+const cats = CATEGORIA_SLUGS.filter((c) => artigos.some((a) => a.data.categoria === c));
+const populares = [...artigos].sort((a, b) => b.data.popular - a.data.popular).slice(0, 6);
+const ultimos = [...artigos].sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime()).slice(0, 6);
+
+// Melhor de cada faixa: a mais popular (avaliações x nota) dentro do critério.
+const melhor = (f: (p: (typeof AIRFRYERS)[number]) => boolean) => [...AIRFRYERS].filter(f).sort(porPopularidade)[0];
+const picks = [
+  { k: 'Compacto (20 a 23 L)', p: melhor((p) => p.tipo === 'bancada' && (p.capacidade ?? 0) <= 23), href: '/comparar/?max=23' },
+  { k: 'Família (30 a 34 L)', p: melhor((p) => p.tipo === 'bancada' && (p.capacidade ?? 0) >= 30), href: '/comparar/?min=30&tipo=bancada' },
+  { k: 'De embutir', p: melhor((p) => p.tipo === 'embutir'), href: '/comparar/?tipo=embutir' },
+  { k: 'Com grill ou air fryer', p: melhor((p) => p.tipo === 'combo'), href: '/comparar/?tipo=combo' },
+].filter((x) => x.p);
+
+const problemas = [
+  { t: 'Micro-ondas não esquenta', href: '/problemas/micro-ondas-nao-esquenta/', i: '🔌' },
+  { t: 'Está soltando faísca', href: '/problemas/micro-ondas-soltando-faisca/', i: '⚡' },
+  { t: 'O prato não gira', href: '/problemas/prato-do-micro-ondas-nao-gira/', i: '🔄' },
+  { t: 'Como limpar e tirar o cheiro', href: '/limpeza/como-limpar-micro-ondas/', i: '🧽' },
+  { t: 'Pode colocar alumínio?', href: '/guia-de-alimentos/pode-colocar-aluminio-no-micro-ondas/', i: '🧻' },
+  { t: 'Pode colocar isopor?', href: '/guia-de-alimentos/pode-colocar-isopor-no-micro-ondas/', i: '🥡' },
+  { t: 'Pode colocar plástico?', href: '/guia-de-alimentos/pode-colocar-plastico-no-micro-ondas/', i: '🫙' },
+  { t: 'Micro-ondas faz mal?', href: '/dicas/micro-ondas-faz-mal-a-saude/', i: '🩺' },
+].filter((p) => existe(p.href));
+
+const temposHome = ['prato-feito', 'pipoca-pacote', 'cuscuz', 'carne-moida-descongelar', 'legumes-vapor', 'brigadeiro'].map((s) => TEMPOS.find((t) => t.slug === s)!);
+const acess = ['tampa-para-micro-ondas', 'pipoqueira', 'potes-de-vidro', 'omeleteira'].map((s) => VITRINES.find((v) => v.slug === s)!).map((v) => ({ v, ps: produtosDaVitrine(v, 10) })).filter((x) => x.ps.length);
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Micro-ondas mais populares no Mercado Livre',
+  itemListElement: airfryersPopulares(10).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: nomeCurto(p), url: p.url })),
+}];
+---
+<Base title={`${SITE.name}: compare os micro-ondas mais vendidos`} description={SITE.description} jsonld={jsonld}>
+  <section class="hero">
+    <HeroScene />
+    <div class="container">
+      <h1>Qual micro-ondas comprar e como usar do jeito certo</h1>
+      <p class="sub">Comparamos os micro-ondas mais vendidos do Mercado Livre com dados reais de nota, avaliações e preço, e explicamos tempo, potência, limpeza e o que pode ou não ir dentro.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="/comparar/">⚖️ Abrir o comparador</a>
+        <a class="btn alt" href="/calculadoras/tempo-no-micro-ondas/">⏱️ Tempo no micro-ondas</a>
+      </div>
+      <nav class="hero-chips" aria-label="Atalhos">
+        <a href="/comparativos/melhor-micro-ondas-2027/">Melhor micro-ondas 2027</a>
+        <a href="/comparativos/melhor-micro-ondas-custo-beneficio/">Custo-benefício</a>
+        <a href="/comparativos/melhor-micro-ondas-20-litros/">20 litros</a>
+        <a href="/calculadoras/tamanho-ideal/">Quantos litros?</a>
+        <a href="/marcas-e-modelos/micro-ondas-electrolux-ou-brastemp/">Electrolux ou Brastemp</a>
+        <a href="/guia-de-alimentos/o-que-nao-pode-colocar-no-micro-ondas/">O que não pode</a>
+        <a href="/limpeza/como-limpar-micro-ondas/">Como limpar</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>Os mais vendidos por tipo</h2><p>O campeão de avaliações em cada faixa, no levantamento de {fmtData(SITE.levantamento)}.</p></div><a href="/comparar/">Comparar todas →</a></div>
+      <div class="picks">{picks.map(({ k, p, href }) => (
+        <article class="pick">
+          <span class="k">{k}</span>
+          <a href={p!.link} rel="sponsored nofollow noopener" target="_blank"><img src={p!.img} alt={p!.titulo} loading="eager" referrerpolicy="no-referrer" /></a>
+          <h3>{nomeCurto(p!)}</h3>
+          <p>★ {p!.nota?.toString().replace('.', ',')} ({fmtAval(p!.avaliacoes)} avaliações){p!.potencia ? ` · ${p!.potencia} W` : ''}</p>
+          <p><strong>{fmtPreco(p!.preco)}</strong> no levantamento · <a href={href}>ver alternativas</a></p>
+          <a class="cp-btn" href={p!.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual</a>
+        </article>
+      ))}</div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head"><div><h2>Tabela comparativa: top 10</h2><p>Toque no cabeçalho para ordenar por preço, nota ou capacidade.</p></div><a href="/comparativos/melhor-micro-ondas-2027/">Ver o ranking comentado →</a></div>
+      <TabelaComparativa limite={10} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Carrossel titulo="🏆 Campeões de vendas" sub="Os micro-ondas com mais avaliações e notas altas no Mercado Livre." produtos={airfryersPopulares(14)} verTudo="/loja/" selos />
+    </div>
+  </section>
+
+  <section class="section soft reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Tempo e potência: os mais buscados</h2><p>Referência para micro-ondas de 800 a 1.000 W.</p></div><a href="/tempo-e-potencia/tabela-de-tempo-no-micro-ondas/">Tabela completa →</a></div>
+      <div class="tc-scroll"><table class="mini-tempos">
+        <thead><tr><th>Alimento</th><th>Potência</th><th>Tempo</th></tr></thead>
+        <tbody>{temposHome.map((t) => <tr><td>{t.nome}</td><td>{fmtPot(t.potencia)}</td><td>{fmtFaixaMin(t.min)}</td></tr>)}</tbody>
+      </table></div>
+      <div class="cta-loja"><strong>Outro alimento ou outra potência? A calculadora ajusta o tempo para o seu micro-ondas.</strong><a href="/calculadoras/tempo-no-micro-ondas/">Calcular tempo</a></div>
+    </div>
+  </section>
+
+  {problemas.length > 0 && (
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head"><div><h2>Dúvidas e problemas mais comuns</h2><p>Respostas diretas, com o porquê.</p></div></div>
+        <div class="grid">{problemas.map((p) => <Card variant="problem" href={p.href} icon={p.i} title={p.t} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head"><div><h2>Acessórios que valem a pena</h2><p>Baratos, poupam limpeza e ampliam o que dá para fazer.</p></div><a href="/acessorios/acessorios-para-micro-ondas/">Guia de acessórios →</a></div>
+      {acess.map(({ v, ps }) => <Carrossel nivel={3} titulo={`${v.icone} ${v.nome}`} produtos={ps} verTudo={`/loja/${v.slug}/`} />)}
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Calculadoras grátis</h2><p>Contas feitas para você, direto no navegador.</p></div><a href="/calculadoras/">Ver todas →</a></div>
+      <div class="grid">{TODAS_FERRAMENTAS.map((c) => <Card href={urlFerramenta(c.slug)} icon={c.icone} kicker={c.curto} title={c.nome} text={c.descricao} />)}</div>
+    </div>
+  </section>
+
+  <section class="section soft reveal" id="assuntos">
+    <div class="container">
+      <div class="section-head"><div><h2>Assuntos</h2><p>Do comparativo à receita: tudo sobre micro-ondas.</p></div></div>
+      <div class="grid sm">{cats.map((c) => <Card variant="topic" href={`/${c}/`} icon={CATEGORIAS[c].icone} title={CATEGORIAS[c].nome} text={CATEGORIAS[c].descricao} />)}</div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Mais lidos</h2></div></div>
+      <div class="grid">{populares.map((a) => <Card href={urlArtigo(a)} image={capa(a)} alt={a.data.imagemAlt ?? a.data.title} kicker={CATEGORIAS[a.data.categoria].nome} title={a.data.title} text={a.data.description} />)}</div>
+    </div>
+  </section>
+
+  <section class="section soft reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Últimos guias</h2></div></div>
+      <div class="grid">{ultimos.map((a) => <Card href={urlArtigo(a)} kicker={CATEGORIAS[a.data.categoria].nome} title={a.data.title} text={a.data.description} />)}</div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduz || !('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('anim');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</Base>
