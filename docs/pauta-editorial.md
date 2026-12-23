@@ -45,3 +45,6 @@ Dados: 6 produtos novos (m79–m84: esterilizadores Neopan, Buba, Philips Avent;
 SEO: legumes-no-micro-ondas deixou de mirar "milho no micro-ondas" (agora tem artigo próprio) e linka milho/beterraba.
 Indexação manual pendente (Search Console, ~10/dia): abóbora, papel, LG, bacon, macarrão, grill, armário, Philco, Panasonic + lote 5.
 Próximos: pode colocar inox/panela, ovo cozido no micro-ondas (segurança), micro-ondas portátil, vida útil do micro-ondas, micro-ondas Brastemp é bom.
+
+## Links entre guias (23/12/2026)
+Artigos-ponte: ventiladores conta-de-luz-no-verao e ventilador-para-cozinha; micro-ondas como-cozinhar-sem-fogao; airfryers eletrodomesticos-para-kitnet; piscinas petiscos-para-piscina. Links de volta em artigos relacionados de cada guia.
