@@ -26,7 +26,7 @@ export type AutorSlug = keyof typeof AUTORES;
 
 export const CATEGORIAS = {
   comparativos: {
-    meta: 'Comparativos de micro-ondas: os mais vendidos e mais bem avaliados por tamanho, marca, tipo e preço, com tabela de especificações e preço do dia.',
+    meta: 'Comparativos de micro-ondas: os mais vendidos e mais bem avaliados por tamanho, marca, tipo e preço, com tabela de especificações e preço.',
     nome: 'Comparativos',
     titulo: 'Comparativos de micro-ondas',
     icone: '🏆',
