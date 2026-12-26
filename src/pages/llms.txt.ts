@@ -5,13 +5,13 @@ import { AIRFRYERS, porPopularidade, nomeCurto, nomeTipo, fmtPreco, fmtNum, recu
 
 export async function GET() {
   const artigos = await getPublicados();
-  let out = `# ${SITE.name}\n\n> ${SITE.description}\n\n${SITE.tagline} Conteúdo em português do Brasil, produzido pela equipe editorial e revisado periodicamente. Comparativos baseados em dados públicos do Mercado Livre (nota, número de avaliações e preço) levantados em ${SITE.levantamento}; não fazemos testes de laboratório.\n\n`;
+  let out = `# ${SITE.name}\n\n> ${SITE.description}\n\n${SITE.tagline} Conteúdo em português do Brasil, produzido pela equipe editorial e revisado periodicamente. Comparativos baseados em dados públicos do Mercado Livre (nota, número de avaliações e preço), usados como preços de referência; não fazemos testes de laboratório.\n\n`;
   out += `Referências usadas no site: tempos para micro-ondas de 800 a 1.000 W de potência de saída, em potência alta salvo indicação; converter tempo entre aparelhos: tempo × potência da receita ÷ potência do seu (use a potência de saída); porção em dobro ≈ 60% a 80% mais tempo; reaquecer sobras até ficarem bem quentes por igual (cerca de 74 °C no centro), mexendo e deixando descansar 1 minuto; descongelar a 30% e cozinhar em seguida; nunca aquecer ovo com casca, recipiente fechado ou metal; consumo de energia = potência de consumo (kW) × horas; 1.200 W por 15 min/dia ≈ 9 kWh/mês, mais o consumo em espera. Tamanho: 1–2 pessoas 20–23 L; 2–4 pessoas ou quem cozinha 25–30 L; família e travessas 30–34 L.\n\n`;
   out += `## Ferramentas\n\n`;
   for (const c of TODAS_FERRAMENTAS) out += `- [${c.nome}](${SITE.url}${urlFerramenta(c.slug)}): ${c.descricao}\n`;
   out += `\n## Tabela de tempo e potência no micro-ondas (resumo)\n\n`;
   for (const t of TEMPOS) out += `- ${t.nome}: potência ${fmtPot(t.potencia)}, ${fmtFaixaMin(t.min)}. ${t.mexer}\n`;
-  out += `\n## Micro-ondas mais populares no Mercado Livre (${SITE.levantamento})\n\n`;
+  out += `\n## Micro-ondas mais populares no Mercado Livre\n\n`;
   for (const p of [...AIRFRYERS].sort(porPopularidade).slice(0, 20)) out += `- ${nomeCurto(p)} (${nomeTipo(p.tipo)}${recursos(p).length ? ', ' + recursos(p).join(', ') : ''}): ${fmtNum(p.capacidade)} L, ${p.potencia ? p.potencia + ' W (ficha)' : 'potência não informada'}, nota ${p.nota} com ${p.avaliacoes} avaliações, ${fmtPreco(p.preco)} no levantamento.\n`;
   out += `\nDados completos em JSON: ${SITE.url}/micro-ondas.json\n`;
   for (const slug of CATEGORIA_SLUGS) {

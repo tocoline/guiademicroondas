@@ -30,7 +30,7 @@ export const CATEGORIAS = {
     nome: 'Comparativos',
     titulo: 'Comparativos de micro-ondas',
     icone: '🏆',
-    descricao: 'Melhores micro-ondas por tamanho, preço, tipo e marca, com tabela de especificações, notas e preços do levantamento.',
+    descricao: 'Melhores micro-ondas por tamanho, preço, tipo e marca, com tabela de especificações, notas e preços de referência.',
     intro: 'Rankings montados com dados reais do Mercado Livre (vendas, nota e número de avaliações) e com as especificações dos fabricantes: capacidade, potência, tipo de instalação e funções. Não inventamos testes nem notas.',
   },
   'marcas-e-modelos': {
