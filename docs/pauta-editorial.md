@@ -49,3 +49,13 @@ Próximos: pode colocar inox/panela, ovo cozido no micro-ondas (segurança), mic
 ## Links entre guias (23/12/2026)
 Artigos-ponte: ventiladores conta-de-luz-no-verao e ventilador-para-cozinha; micro-ondas como-cozinhar-sem-fogao; airfryers eletrodomesticos-para-kitnet; piscinas petiscos-para-piscina. Links de volta em artigos relacionados de cada guia.
 - 28/12/2026: guia-de-alimentos/como-saber-se-o-pote-pode-ir-no-micro-ondas e tempo-e-potencia/pao-no-micro-ondas (tempos.ts ganhou pão de forma e de hambúrguer).
+
+## Lote 6 (30/12/2026)
+Dicas: micro-ondas-em-cima-da-geladeira, tomada-para-micro-ondas (10 ou 20 A), como-usar-micro-ondas-pela-primeira-vez.
+Problemas: micro-ondas-queimando-fusivel, vale-a-pena-consertar-micro-ondas (inclui vida útil, NAHB), micro-ondas-apitando.
+Receitas: derreter-chocolate-no-micro-ondas (ganache e calda). Guia de alimentos: esquentar-agua-no-micro-ondas (superaquecimento, FDA), micro-ondas-mata-bacterias (USDA: 74 °C, tampa, descanso; esponja ARS).
+Acessórios: suporte-para-micro-ondas. Marcas: micro-ondas-brastemp-e-bom.
+Dados: produtos m85–m88 (suportes de parede 40 kg, Dion DF2 30 kg, MDF 21 L; termômetro Electro TP300); preços reconferidos de Brastemp (m5, m17, m18, m31, m33, m50, m52), m0, m10, m15, m16, m26, m41, m45, m49, m66, m74. tempos.ts: agua-xicara, chocolate-derreter.
+Links entre guias: tomada-para-micro-ondas ↔ airfryers air-fryer-110-ou-220.
+Pendente: o Philco PMO23M (m66) subiu de cerca de R$ 419 para R$ 579; micro-ondas-barato-e-bom (ranking "mais barato") e melhor-marca (faixa Philco) precisam ser revistos.
+Próximos: micro-ondas Mondial é bom, salsicha/brócolis no micro-ondas, ajustar relógio por marca (com manual), micro-ondas portátil 12 V (só com dados confirmados).
