@@ -12,6 +12,7 @@ export type ProdutoML = {
   nota: number | null;
   avaliacoes: number | null;
   preco?: number | null; // preço como referência
+  indisponivel?: boolean; // sem estoque no último levantamento: some do site
   conferido?: string; // data do levantamento (AAAA-MM-DD)
   analise?: string; // página de análise no site
   // Só micro-ondas:
@@ -27,7 +28,7 @@ export type ProdutoML = {
 };
 
 // Só entram produtos que já têm link de afiliado.
-export const PRODUTOS: ProdutoML[] = (dados as ProdutoML[]).filter((p) => p.link && p.img);
+export const PRODUTOS: ProdutoML[] = (dados as ProdutoML[]).filter((p) => p.link && p.img && !p.indisponivel);
 export const AIRFRYERS = PRODUTOS.filter((p) => p.tipo);
 /** Alias com nome do nicho: todos os micro-ondas com link. */
 export const MICROONDAS = AIRFRYERS;

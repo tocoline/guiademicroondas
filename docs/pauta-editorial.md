@@ -59,3 +59,11 @@ Dados: produtos m85–m88 (suportes de parede 40 kg, Dion DF2 30 kg, MDF 21 L; t
 Links entre guias: tomada-para-micro-ondas ↔ airfryers air-fryer-110-ou-220.
 Pendente: o Philco PMO23M (m66) subiu de cerca de R$ 419 para R$ 579; micro-ondas-barato-e-bom (ranking "mais barato") e melhor-marca (faixa Philco) precisam ser revistos.
 Próximos: micro-ondas Mondial é bom, salsicha/brócolis no micro-ondas, ajustar relógio por marca (com manual), micro-ondas portátil 12 V (só com dados confirmados).
+
+## Lote intenção de compra (31/12/2026)
+Marcas: micro-ondas-mondial-e-bom, micro-ondas-britania-e-bom, micro-ondas-philco-ou-mondial, micro-ondas-philco-ou-britania, micro-ondas-brastemp-ou-consul. Comparativos: melhor-micro-ondas-25-litros (25 a 28 L).
+Demanda (autocomplete): "mondial é bom / 34l é bom / 21l é bom", "britânia é bom / bmo23 / 33l bmo38", "qual é melhor philco ou britânia / brastemp ou consul", "philco ou mondial", "25 litros", "27 litros panasonic".
+Descartado: "micro-ondas até 500 reais" como página nova (canibalizaria micro-ondas-barato-e-bom). O tema entrou nessa página, que foi reescrita: PMO23M deixou de ser o mais barato.
+Revisados com preços do dia: micro-ondas-barato-e-bom, melhor-micro-ondas-custo-beneficio, melhor-marca-de-micro-ondas, micro-ondas-philco-e-bom (pendência do lote 6 resolvida).
+Dados: m89–m92 (Mondial 21 L espelhado e preto, Mondial 34 L branco, Britânia BMO28); 39 produtos reconferidos; m9 e m27 sem estoque (indisponivel: true). lib/produtos.ts passou a filtrar `indisponivel`.
+Próximos (compra): Midea ou Electrolux, Consul ou Electrolux, Philco retrô vale a pena, Brastemp BMS23 (conferir), 34 litros espelhado.
